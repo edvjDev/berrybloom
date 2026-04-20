@@ -18,6 +18,29 @@ const {
 } = Astro.props;
 
 const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).toString();
+
+const orgSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "MarketingAgency",
+  "name": "BerryBloom Agency",
+  "url": "https://berrybloom.agency",
+  "logo": "https://berrybloom.agency/favicon.svg",
+  "description": "Web development, content strategy, and full-service marketing for businesses that have something real to say.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Bardstown",
+    "addressRegion": "KY",
+    "postalCode": "40004",
+    "addressCountry": "US"
+  },
+  "telephone": "+15022332669",
+  "email": "hello@berrybloom.agency",
+  "sameAs": [
+    "https://www.linkedin.com/company/berrybloom-agency",
+    "https://www.facebook.com/berrybloom.agency",
+    "https://www.instagram.com/berrybloom.agency"
+  ]
+});
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -56,30 +79,7 @@ const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).toStri
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
 
   <!-- Structured Data: Organization -->
-  <script type="application/ld+json">
-    {JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "MarketingAgency",
-      "name": "BerryBloom Agency",
-      "url": "https://berrybloom.agency",
-      "logo": "https://berrybloom.agency/favicon.svg",
-      "description": "Web development, content strategy, and full-service marketing for businesses that have something real to say.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Bardstown",
-        "addressRegion": "KY",
-        "postalCode": "40004",
-        "addressCountry": "US"
-      },
-      "telephone": "+15022332669",
-      "email": "hello@berrybloom.agency",
-      "sameAs": [
-        "https://www.linkedin.com/company/berrybloom-agency",
-        "https://www.facebook.com/berrybloom.agency",
-        "https://www.instagram.com/berrybloom.agency"
-      ]
-    })}
-  </script>
+  <script type="application/ld+json" set:html={orgSchema} />
 
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

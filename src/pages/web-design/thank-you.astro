@@ -1,0 +1,195 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base
+  title="You're in — BerryBloom Agency"
+  description="We received your payment. A BerryBloom team member will reach out within one business day to kick things off."
+  canonical="https://berrybloom.agency/web-design/thank-you"
+>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --pink: #ff3374;
+      --black: #0d0d0d;
+      --charcoal: #1a1a1a;
+      --grey-mid: #888;
+      --white: #ffffff;
+    }
+    body {
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    nav {
+      padding: 22px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-logo {
+      font-family: 'Red Hat Display', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--pink); }
+
+    .container {
+      min-height: calc(100vh - 73px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px;
+    }
+
+    .check {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(255,51,116,0.12);
+      border: 2px solid var(--pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 40px;
+    }
+    .check svg {
+      width: 36px;
+      height: 36px;
+      stroke: var(--pink);
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    h1 {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--pink);
+    }
+
+    .sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.6;
+      max-width: 480px;
+      margin: 0 auto 48px;
+    }
+
+    .what-next {
+      background: #1a1a1a;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 36px 40px;
+      max-width: 520px;
+      width: 100%;
+      text-align: left;
+    }
+    .what-next h2 {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 20px;
+    }
+    .step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+    .step:last-child { margin-bottom: 0; }
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--pink);
+      color: var(--pink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .step-text {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.5;
+    }
+    .step-text strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .back-link {
+      margin-top: 48px;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: rgba(255,255,255,0.6); }
+
+    @media (max-width: 600px) {
+      nav { padding: 18px 20px; }
+      .what-next { padding: 28px 24px; }
+    }
+  </style>
+
+  <nav>
+    <a href="https://berrybloom.agency" class="nav-logo">Berry<span>Bloom</span></a>
+  </nav>
+
+  <div class="container">
+    <div class="check">
+      <svg viewBox="0 0 24 24">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+
+    <h1>You're <em>in.</em></h1>
+    <p class="sub">
+      Payment received. A BerryBloom team member will reach out within one business day to kick things off.
+    </p>
+
+    <div class="what-next">
+      <h2>What happens next</h2>
+      <div class="step">
+        <span class="step-num">1</span>
+        <span class="step-text"><strong>Intake call scheduled</strong> — we'll email you within 1 business day to set up a 30-minute kickoff.</span>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <span class="step-text"><strong>Discovery</strong> — we gather your content, brand assets, and must-haves.</span>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <span class="step-text"><strong>Build</strong> — your site goes into production. One round of revisions included.</span>
+      </div>
+      <div class="step">
+        <span class="step-num">4</span>
+        <span class="step-text"><strong>Launch</strong> — we hand off or host it. You're live within 2–3 weeks.</span>
+      </div>
+    </div>
+
+    <a href="https://berrybloom.agency" class="back-link">← Back to BerryBloom Agency</a>
+  </div>
+</Base>

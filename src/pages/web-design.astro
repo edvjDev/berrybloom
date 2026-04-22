@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 
+const INTAKE_URL = '/web-design/start';
 const STRIPE_LINK = 'https://buy.stripe.com/dRmeVd3lm2XL8Pr2TyeUU0I';
 ---
 <Base
@@ -359,8 +360,8 @@ const STRIPE_LINK = 'https://buy.stripe.com/dRmeVd3lm2XL8Pr2TyeUU0I';
       Custom designed, hand built, and launched — for a flat fee. Tell us what you need, pay online, and we get to work. No sales calls, no hourly surprises, no back-and-forth on scope.
     </p>
     <div class="cta-block">
-      <a href={STRIPE_LINK} class="btn-primary">Get started for $1,500 →</a>
-      <span class="cta-note">Secure payment via Stripe · Live in 1–5 workdays</span>
+      <a href={INTAKE_URL} class="btn-primary">Start your project →</a>
+      <span class="cta-note">No payment yet · Talk to Sam first, pay when the brief is right</span>
     </div>
   </section>
 
@@ -391,9 +392,9 @@ const STRIPE_LINK = 'https://buy.stripe.com/dRmeVd3lm2XL8Pr2TyeUU0I';
     <h2>Simple process.<br>No surprises.</h2>
     <div class="steps">
       <div class="step">
-        <p class="step-num">01 — Pay & Tell Us</p>
-        <h3>Describe your project</h3>
-        <p>Fill in a brief project description at checkout. What does your business do, what do you need the site to accomplish, and what do you have (content, images, logo)?</p>
+        <p class="step-num">01 — Talk to Sam</p>
+        <h3>AI intake — no forms, no calls</h3>
+        <p>Sam is our AI intake specialist. You have a conversation, share what you need, point to sites you like. Sam generates a project brief. You pay only after you've confirmed it looks right.</p>
       </div>
       <div class="step">
         <p class="step-num">02 — We Build It</p>
@@ -457,9 +458,9 @@ const STRIPE_LINK = 'https://buy.stripe.com/dRmeVd3lm2XL8Pr2TyeUU0I';
   <!-- BOTTOM CTA -->
   <div class="bottom-cta">
     <h2>Ready to get your site built?</h2>
-    <p>Pay online, describe your project, and you're live in 1–5 workdays.</p>
+    <p>Tell Sam what you need. Pay when the brief looks right. Live in 1–5 workdays.</p>
     <div class="cta-block">
-      <a href={STRIPE_LINK} class="btn-primary">Get started for $1,500 →</a>
+      <a href={INTAKE_URL} class="btn-primary">Start your project →</a>
       <span class="cta-note">Questions first? <a href="mailto:hello@berrybloom.agency" style="color: rgba(255,255,255,0.5); text-decoration: underline;">hello@berrybloom.agency</a></span>
     </div>
   </div>

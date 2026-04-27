@@ -614,14 +614,8 @@ const PORTFOLIO = [
 
       const avatar = document.createElement('div');
       avatar.className = 'msg-avatar';
-      avatar.textContent = isUser ? 'You' : 'S';
-
-      const msgContent = document.createElement('div');
-      msgContent.className = 'msg-content';
-
-      const nameLabel = document.createElement('span');
-      nameLabel.className = 'msg-name';
-      nameLabel.textContent = isUser ? 'You' : 'Sam';
+      avatar.textContent = isUser ? 'You' : 'Sam';
+      if (!isUser) avatar.style.fontSize = '0.55rem';
 
       const bubble = document.createElement('div');
       bubble.className = 'msg-bubble';
@@ -632,10 +626,8 @@ const PORTFOLIO = [
         .trim();
 
       bubble.innerHTML = displayContent.replace(/\n/g, '<br>');
-      msgContent.appendChild(nameLabel);
-      msgContent.appendChild(bubble);
       wrapper.appendChild(avatar);
-      wrapper.appendChild(msgContent);
+      wrapper.appendChild(bubble);
       messagesEl.appendChild(wrapper);
 
       // If brief exists, render brief card + pay button
@@ -707,13 +699,10 @@ const PORTFOLIO = [
       el.className = 'msg sam';
       el.id = 'typing';
       el.innerHTML = `
-        <div class="msg-avatar">S</div>
-        <div class="msg-content">
-          <span class="msg-name">Sam</span>
-          <div class="msg-bubble" style="padding:0;">
-            <div class="typing-dots">
-              <span></span><span></span><span></span>
-            </div>
+        <div class="msg-avatar" style="font-size:0.55rem;">Sam</div>
+        <div class="msg-bubble" style="padding:0;">
+          <div class="typing-dots">
+            <span></span><span></span><span></span>
           </div>
         </div>
       `;

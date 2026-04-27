@@ -526,7 +526,8 @@ const PORTFOLIO = [
           <h3>Sam · BerryBloom Intake</h3>
           <p>Gathers your project details, no sales calls</p>
         </div>
-        <div class="status-dot" style="margin-left: auto;"></div>
+        <div id="test-badge" style="display:none; margin-left:auto; background:rgba(255,180,0,0.15); border:1px solid rgba(255,180,0,0.4); color:#ffb400; font-size:0.68rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:3px 9px; border-radius:4px;">Test Mode</div>
+        <div class="status-dot" style="margin-left: auto;" id="status-dot"></div>
       </div>
 
       <div class="messages" id="messages">
@@ -553,6 +554,13 @@ const PORTFOLIO = [
   </div>
 
   <script define:vars={{ WEBHOOK_URL, STRIPE_LINK }}>
+    const IS_TEST = new URLSearchParams(window.location.search).get('test') === 'true';
+
+    if (IS_TEST) {
+      document.getElementById('test-badge').style.display = 'block';
+      document.getElementById('status-dot').style.display = 'none';
+    }
+
     const messagesEl = document.getElementById('messages');
     const inputEl = document.getElementById('input');
     const sendBtn = document.getElementById('send-btn');
@@ -627,6 +635,7 @@ const PORTFOLIO = [
         pages: 'Pages',
         style: 'Style',
         assets: 'Assets',
+        domain: 'Domain',
         contact: 'Contact',
       };
 
@@ -644,13 +653,22 @@ const PORTFOLIO = [
       // Pay block
       const payBlock = document.createElement('div');
       payBlock.className = 'pay-block';
-      payBlock.innerHTML = `
-        <a href="${STRIPE_LINK}" class="btn-pay" target="_blank">
-          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          Looks right — pay $1,500 to start →
-        </a>
-        <p class="pay-note">Secure payment via Stripe · We reach out within 1 business day to kick off the build</p>
-      `;
+      if (IS_TEST) {
+        payBlock.innerHTML = `
+          <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,180,0,0.12);border:1px solid rgba(255,180,0,0.35);color:#ffb400;font-weight:700;font-size:0.9rem;padding:13px 22px;border-radius:8px;cursor:default;">
+            🧪 Test Mode — payment disabled
+          </div>
+          <p class="pay-note">Brief captured · GHL skipped · Stripe not called</p>
+        `;
+      } else {
+        payBlock.innerHTML = `
+          <a href="${STRIPE_LINK}" class="btn-pay" target="_blank">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Looks right — pay $1,500 to start →
+          </a>
+          <p class="pay-note">Secure payment via Stripe · We reach out within 1 business day to kick off the build</p>
+        `;
+      }
       wrap.appendChild(payBlock);
 
       return wrap;
@@ -693,7 +711,7 @@ const PORTFOLIO = [
         const res = await fetch(WEBHOOK_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: history }),
+          body: JSON.stringify({ messages: history, ...(IS_TEST && { test: true }) }),
         });
 
         removeTyping();
@@ -732,7 +750,7 @@ const PORTFOLIO = [
         const res = await fetch(WEBHOOK_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: [] }),
+          body: JSON.stringify({ messages: [], ...(IS_TEST && { test: true }) }),
         });
         removeTyping();
         if (!res.ok) throw new Error('HTTP ' + res.status);

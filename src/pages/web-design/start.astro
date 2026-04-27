@@ -437,16 +437,21 @@ const PORTFOLIO = [
     /* MOBILE */
     @media (max-width: 768px) {
       body { overflow: auto; height: auto; }
-      .main { grid-template-columns: 1fr; height: auto; }
+      .main { grid-template-columns: 1fr; height: auto; display: flex; flex-direction: column; }
+      /* Chat first on mobile */
+      .chat-panel { order: 1; min-height: 85dvh; }
       .sidebar {
+        order: 2;
         border-right: none;
-        border-bottom: 1px solid var(--border);
+        border-top: 1px solid var(--border);
+        border-bottom: none;
         overflow: hidden;
         transition: max-height 0.3s ease;
-        max-height: 320px;
-      }
-      .sidebar.sidebar-collapsed {
+        /* Collapsed by default — JS will toggle class */
         max-height: 56px;
+      }
+      .sidebar.sidebar-expanded {
+        max-height: 420px;
       }
       .sidebar-top {
         display: flex;
@@ -472,7 +477,6 @@ const PORTFOLIO = [
         flex-shrink: 0;
       }
       .sidebar-toggle:hover { color: var(--white); background: rgba(255,255,255,0.08); }
-      .chat-panel { min-height: 70dvh; }
       nav { padding: 14px 20px; }
       .messages { padding: 16px 20px; }
       .input-area { padding: 12px 20px 16px; }
@@ -493,8 +497,8 @@ const PORTFOLIO = [
           <p>Click any to open it. Feel free to mention what you like about them.</p>
         </div>
         <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle examples">
-          <svg id="toggle-icon" viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
-          <span id="toggle-label">Hide</span>
+          <svg id="toggle-icon" viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          <span id="toggle-label">Browse examples</span>
         </button>
       </div>
       <div class="sidebar-label">Recent projects</div>
@@ -746,16 +750,20 @@ const PORTFOLIO = [
 
     init();
 
-    // Mobile sidebar toggle
+    // Mobile sidebar toggle — starts collapsed, tap to expand
     const sidebar = document.getElementById('sidebar');
     const sidebarToggle = document.getElementById('sidebar-toggle');
     const toggleIcon = document.getElementById('toggle-icon');
     const toggleLabel = document.getElementById('toggle-label');
     if (sidebarToggle) {
+      // Initial state: collapsed (chevron points up = tap to expand)
+      toggleIcon.setAttribute('points', '6 9 12 15 18 9');
+      toggleLabel.textContent = 'Browse examples';
       sidebarToggle.addEventListener('click', () => {
-        const collapsed = sidebar.classList.toggle('sidebar-collapsed');
-        toggleIcon.setAttribute('points', collapsed ? '6 9 12 15 18 9' : '18 15 12 9 6 15');
-        toggleLabel.textContent = collapsed ? 'Show' : 'Hide';
+        const expanded = sidebar.classList.toggle('sidebar-expanded');
+        toggleIcon.setAttribute('points', expanded ? '18 15 12 9 6 15' : '6 9 12 15 18 9');
+        toggleLabel.textContent = expanded ? 'Hide' : 'Browse examples';
+        if (expanded) sidebar.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     }
   </script>

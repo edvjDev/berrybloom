@@ -472,7 +472,7 @@
       position: relative;
       height: 60vh;
       min-height: 400px;
-      background: url('https://berrybloom.ewr1.vultrobjects.com/assets/blossom-final.png') center center / cover no-repeat;
+      background: url('https://berrybloom.ewr1.vultrobjects.com/assets/blossom-final.webp') center center / cover no-repeat;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -751,19 +751,23 @@
 
     // Story canvas crossfade
     const BASE = 'https://berrybloom.ewr1.vultrobjects.com/assets/';
+    const EXT = '.webp';
     const frames = ['f1-seed', 'f2-sapling', 'f3-fulltree', 'f4-wind', 'f5-petals', 'blossom-final'];
     const layerA = document.getElementById('canvas-a');
     const layerB = document.getElementById('canvas-b');
     let active = 'a';
     let currentFrame = -1;
 
-    // Preload all frames
-    frames.forEach(f => { const img = new Image(); img.src = `${BASE}${f}.png`; });
+    // Preload opening frame immediately; lazy-preload the rest after load
+    const openImg = new Image(); openImg.src = `${BASE}blossom-final${EXT}`;
+    window.addEventListener('load', () => {
+      frames.forEach(f => { if (f !== 'blossom-final') { const img = new Image(); img.src = `${BASE}${f}${EXT}`; } });
+    });
 
     function setFrame(index) {
       if (index === currentFrame) return;
       currentFrame = index;
-      const url = `url(${BASE}${frames[index]}.png) center center / cover no-repeat`;
+      const url = `url(${BASE}${frames[index]}${EXT}) center center / cover no-repeat`;
       if (active === 'a') {
         layerB.style.background = url;
         layerA.style.opacity = '0';
@@ -778,7 +782,7 @@
     }
 
     // Set opening frame immediately — blossom on water
-    layerA.style.background = `url(${BASE}${frames[5]}.png) center center / cover no-repeat`;
+    layerA.style.background = `url(${BASE}${frames[5]}${EXT}) center center / cover no-repeat`;
 
     // Map sections → frames
     const storyMap = [

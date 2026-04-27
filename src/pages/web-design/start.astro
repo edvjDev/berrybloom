@@ -5,11 +5,11 @@ const STRIPE_LINK = 'https://buy.stripe.com/dRmeVd3lm2XL8Pr2TyeUU0I';
 const WEBHOOK_URL = 'https://n8n.berrybloom.agency/webhook/bb-web-design-intake';
 
 const PORTFOLIO = [
-  { name: 'Bourbon City Bistro', url: 'https://bourboncitybistro.com', tag: 'Restaurant' },
-  { name: 'Historic Heartland Trails', url: 'https://historicheartlandtrails.com', tag: 'Nonprofit' },
   { name: 'KY Earthworks', url: 'https://kyearthworks.com', tag: 'Contractor' },
-  { name: 'Go To Bourbon', url: 'https://gotobourbon.com', tag: 'Tourism' },
+  { name: 'Historic Heartland Trails', url: 'https://historicheartlandtrails.com', tag: 'Nonprofit' },
   { name: 'Grit Like Britt', url: 'https://gritlikebritt.org', tag: 'Nonprofit' },
+  { name: 'Bourbon City Bistro', url: 'https://bourboncitybistro.com', tag: 'Restaurant' },
+  { name: 'Go To Bourbon', url: 'https://gotobourbon.com', tag: 'Tourism' },
   { name: 'Bardstown Mall', url: 'https://bardstownmall.com', tag: 'Directory' },
 ];
 ---
@@ -393,11 +393,49 @@ const PORTFOLIO = [
       stroke-linejoin: round;
     }
 
+    /* SIDEBAR TOGGLE (mobile only) */
+    .sidebar-toggle {
+      display: none;
+    }
+
     /* MOBILE */
     @media (max-width: 768px) {
       body { overflow: auto; height: auto; }
       .main { grid-template-columns: 1fr; height: auto; }
-      .sidebar { border-right: none; border-bottom: 1px solid var(--border); max-height: 240px; }
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        max-height: 320px;
+      }
+      .sidebar.sidebar-collapsed {
+        max-height: 56px;
+      }
+      .sidebar-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+      }
+      .sidebar-top-text h2 { font-size: 0.9rem; margin-bottom: 0; }
+      .sidebar-top-text p { display: none; }
+      .sidebar-toggle {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 5px 10px;
+        color: var(--text-dim);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.75rem;
+        cursor: pointer;
+        transition: color 0.2s, background 0.2s;
+        flex-shrink: 0;
+      }
+      .sidebar-toggle:hover { color: var(--white); background: rgba(255,255,255,0.08); }
       .chat-panel { min-height: 70dvh; }
       nav { padding: 14px 20px; }
       .messages { padding: 16px 20px; }
@@ -412,10 +450,16 @@ const PORTFOLIO = [
 
   <div class="main">
     <!-- SIDEBAR: portfolio examples -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
       <div class="sidebar-top">
-        <h2>Examples of our work</h2>
-        <p>Click any to open it. Feel free to mention what you like about them.</p>
+        <div class="sidebar-top-text">
+          <h2>Examples of our work</h2>
+          <p>Click any to open it. Feel free to mention what you like about them.</p>
+        </div>
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle examples">
+          <svg id="toggle-icon" viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+          <span id="toggle-label">Hide</span>
+        </button>
       </div>
       <div class="sidebar-label">Recent projects</div>
       <div class="portfolio-list">
@@ -665,5 +709,18 @@ const PORTFOLIO = [
     }
 
     init();
+
+    // Mobile sidebar toggle
+    const sidebar = document.getElementById('sidebar');
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+    const toggleIcon = document.getElementById('toggle-icon');
+    const toggleLabel = document.getElementById('toggle-label');
+    if (sidebarToggle) {
+      sidebarToggle.addEventListener('click', () => {
+        const collapsed = sidebar.classList.toggle('sidebar-collapsed');
+        toggleIcon.setAttribute('points', collapsed ? '6 9 12 15 18 9' : '18 15 12 9 6 15');
+        toggleLabel.textContent = collapsed ? 'Show' : 'Hide';
+      });
+    }
   </script>
 </Base>

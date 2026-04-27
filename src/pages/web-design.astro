@@ -271,6 +271,74 @@ const STRIPE_LINK = 'https://buy.stripe.com/dRmeVd3lm2XL8Pr2TyeUU0I';
       margin-top: 1px;
     }
 
+    /* AEO CALLOUT */
+    .aeo-callout {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 64px 48px;
+    }
+    .aeo-inner {
+      background: linear-gradient(135deg, rgba(255,51,116,0.08) 0%, rgba(255,51,116,0.03) 100%);
+      border: 1px solid rgba(255,51,116,0.25);
+      border-radius: 8px;
+      padding: 48px 52px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .aeo-left .aeo-badge {
+      display: inline-block;
+      background: rgba(255,51,116,0.12);
+      color: var(--pink);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 3px;
+      margin-bottom: 18px;
+    }
+    .aeo-left h3 {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .aeo-left p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    .aeo-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .aeo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      font-weight: 300;
+      line-height: 1.5;
+    }
+    .aeo-item::before {
+      content: '→';
+      color: var(--pink);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    @media (max-width: 768px) {
+      .aeo-callout { padding: 40px 24px; }
+      .aeo-inner { grid-template-columns: 1fr; gap: 32px; padding: 32px 28px; }
+    }
+
     /* NOT FOR */
     .not-for {
       max-width: 900px;
@@ -404,7 +472,7 @@ const STRIPE_LINK = 'https://buy.stripe.com/dRmeVd3lm2XL8Pr2TyeUU0I';
       <div class="step">
         <p class="step-num">03 — Review</p>
         <h3>You approve before launch</h3>
-        <p>We send you a staging link. One round of revision is included — layout, copy tweaks, color adjustments. Then we lock it in.</p>
+        <p>We send you a staging link. Two rounds of revision are included — layout, copy tweaks, color adjustments. Then we lock it in.</p>
       </div>
       <div class="step">
         <p class="step-num">04 — Launch</p>
@@ -438,12 +506,30 @@ const STRIPE_LINK = 'https://buy.stripe.com/dRmeVd3lm2XL8Pr2TyeUU0I';
         <li>Mobile-responsive out of the box</li>
         <li>Contact form wired up and working</li>
         <li>Basic SEO setup — meta tags, sitemap, robots.txt</li>
+        <li>AEO setup — Schema markup + FAQ structure so ChatGPT, Perplexity &amp; Google AI surface your business</li>
         <li>Google Analytics installed</li>
         <li>SSL certificate + domain connected</li>
         <li>Two rounds of design revisions</li>
         <li>Staging preview before launch</li>
         <li>Handoff doc with login credentials and basic how-to</li>
       </ul>
+    </div>
+  </div>
+
+  <!-- AEO CALLOUT -->
+  <div class="aeo-callout">
+    <div class="aeo-inner">
+      <div class="aeo-left">
+        <span class="aeo-badge">Included — AEO</span>
+        <h3>Your site shows up<br>in AI search too.</h3>
+        <p>SEO gets you on Google. AEO gets you in the answer. When someone asks ChatGPT "best [service] near me" or Perplexity pulls results for your category — AEO is why your business shows up instead of a competitor's.</p>
+      </div>
+      <div class="aeo-right">
+        <div class="aeo-item">Schema.org markup for your business type — LocalBusiness, Service, or Organization</div>
+        <div class="aeo-item">FAQ section structured so AI tools can extract and surface your answers directly</div>
+        <div class="aeo-item">Entity data — name, location, hours, services, phone — clear and machine-readable</div>
+        <div class="aeo-item">Optimized headings and copy so language models understand what you do and who you serve</div>
+      </div>
     </div>
   </div>
 

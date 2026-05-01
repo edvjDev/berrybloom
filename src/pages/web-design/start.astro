@@ -27,7 +27,6 @@ const BUILDS = [
   { name: 'Native Blue Bourbon', url: 'https://nativebluebourbon.com', tag: 'Bourbon', shot: '/build-screenshots/native-blue-bourbon.png' },
 ];
 
-const TOP_BUILDS = BUILDS.slice(0, 8);
 ---
 <Base
   title="Start Your Project — BerryBloom Agency"
@@ -217,7 +216,17 @@ const TOP_BUILDS = BUILDS.slice(0, 8);
     .step-body.active { display: block; animation: fadeIn 0.35s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    .step-emoji { font-size: 2rem; margin-bottom: 12px; }
+    .step-emoji { margin-bottom: 12px; line-height: 1; }
+    .step-emoji svg { width: 2.4rem; height: 2.4rem; color: var(--pink); display: block; }
+    .prompt-pill .pill-icon, .prompt-pill .pill-icon svg { display: inline-flex; align-items: center; }
+    .prompt-pill .pill-icon svg { width: 1.05em; height: 1.05em; }
+    .page-chip .page-icon svg { width: 1.05em; height: 1.05em; vertical-align: -0.18em; }
+    .toggle-row .asset-icon svg { width: 1.1em; height: 1.1em; color: var(--pink); margin-right: 10px; vertical-align: middle; }
+    .brief-key-icon svg { width: 1em; height: 1em; vertical-align: -0.15em; color: var(--pink); }
+    .gen-line svg { width: 1em; height: 1em; }
+    .lucide { stroke-width: 2; }
+    .brief-title-icon { display: inline-flex; align-items: center; color: var(--pink); }
+    .brief-title-icon svg { width: 0.9em; height: 0.9em; vertical-align: -0.08em; }
     .step-kicker {
       color: var(--pink); font-size: 0.7rem; font-weight: 900;
       letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px;
@@ -596,15 +605,6 @@ const TOP_BUILDS = BUILDS.slice(0, 8);
       color: var(--pink); background: var(--pink-dim); border-radius: 999px;
       padding: 4px 7px; font-size: 0.58rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
     }
-    .builds-foot {
-      text-align: center; margin-top: 26px;
-    }
-    .builds-foot a {
-      color: var(--muted); font-size: 0.88rem; font-weight: 700;
-      text-decoration: none; transition: color 0.2s;
-    }
-    .builds-foot a:hover { color: var(--pink); }
-
     @media (max-width: 1050px) {
       .builds-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
@@ -629,8 +629,29 @@ const TOP_BUILDS = BUILDS.slice(0, 8);
       .btn { flex: 1; }
       .shell { padding-bottom: 140px; }
       .save-later { padding-bottom: 0; }
-      .brief-row { grid-template-columns: 110px 1fr auto; gap: 8px; }
-      .brief-edit { opacity: 1; }
+      .brief-card { padding: 16px; }
+      .brief-row {
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto;
+        gap: 4px 8px;
+        padding: 12px 0;
+      }
+      .brief-key {
+        grid-column: 1; grid-row: 1;
+        font-size: 0.7rem; letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .brief-edit {
+        grid-column: 2; grid-row: 1;
+        opacity: 1; align-self: start;
+        padding: 2px 6px;
+      }
+      .brief-val {
+        grid-column: 1 / -1; grid-row: 2;
+        font-size: 0.95rem;
+      }
+      .timeline-list li { font-size: 0.78rem; }
+      .timeline-list li b { margin-right: 6px; }
       .builds-grid { grid-template-columns: 1fr; }
       .trust-strip { flex-direction: column; align-items: flex-start; gap: 6px; }
     }
@@ -744,7 +765,7 @@ const TOP_BUILDS = BUILDS.slice(0, 8);
 
     <section class="result" id="result-card">
       <div class="result-header">
-        <h2>✨ Your brief</h2>
+        <h2><span class="brief-title-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg></span> Your brief</h2>
         <div class="result-actions">
           <button class="ghost-btn" id="edit-all-btn" type="button">Edit all</button>
           <button class="ghost-btn" id="copy-text-btn" type="button">Copy as text</button>
@@ -760,7 +781,7 @@ const TOP_BUILDS = BUILDS.slice(0, 8);
         <p>Real sites we shipped. Click to explore.</p>
       </div>
       <div class="builds-grid">
-        {TOP_BUILDS.map(site => (
+        {BUILDS.map(site => (
           <a href={site.url} target="_blank" rel="noopener" class="build-card">
             <div class="build-shot">
               <img
@@ -779,9 +800,6 @@ const TOP_BUILDS = BUILDS.slice(0, 8);
           </a>
         ))}
       </div>
-      <div class="builds-foot">
-        <a href="https://berrybloom.agency/work">See all 20 builds →</a>
-      </div>
     </section>
   </main>
 
@@ -791,80 +809,126 @@ const TOP_BUILDS = BUILDS.slice(0, 8);
     const IS_TEST = new URLSearchParams(window.location.search).get('test') === 'true';
     const RESUME_ID = new URLSearchParams(window.location.search).get('resume');
 
+    const SVG_ATTR = 'xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide"';
+    const LI = {
+      'building-2': `<svg ${SVG_ATTR}><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>`,
+      'target': `<svg ${SVG_ATTR}><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`,
+      'users': `<svg ${SVG_ATTR}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+      'layout': `<svg ${SVG_ATTR}><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="9" x2="9" y1="21" y2="9"/></svg>`,
+      'palette': `<svg ${SVG_ATTR}><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>`,
+      'package': `<svg ${SVG_ATTR}><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>`,
+      'store': `<svg ${SVG_ATTR}><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg>`,
+      'heart-handshake': `<svg ${SVG_ATTR}><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/></svg>`,
+      'utensils': `<svg ${SVG_ATTR}><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>`,
+      'shopping-cart': `<svg ${SVG_ATTR}><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>`,
+      'monitor': `<svg ${SVG_ATTR}><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>`,
+      'sparkles': `<svg ${SVG_ATTR}><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>`,
+      'calendar-check': `<svg ${SVG_ATTR}><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>`,
+      'inbox': `<svg ${SVG_ATTR}><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>`,
+      'shopping-bag': `<svg ${SVG_ATTR}><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
+      'handshake': `<svg ${SVG_ATTR}><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>`,
+      'search': `<svg ${SVG_ATTR}><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+      'heart': `<svg ${SVG_ATTR}><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+      'home': `<svg ${SVG_ATTR}><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+      'briefcase': `<svg ${SVG_ATTR}><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`,
+      'plane': `<svg ${SVG_ATTR}><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>`,
+      'flame': `<svg ${SVG_ATTR}><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`,
+      'megaphone': `<svg ${SVG_ATTR}><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>`,
+      'newspaper': `<svg ${SVG_ATTR}><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>`,
+      'circle': `<svg ${SVG_ATTR}><circle cx="12" cy="12" r="10"/></svg>`,
+      'smile': `<svg ${SVG_ATTR}><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>`,
+      'info': `<svg ${SVG_ATTR}><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`,
+      'settings': `<svg ${SVG_ATTR}><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>`,
+      'tag': `<svg ${SVG_ATTR}><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>`,
+      'phone': `<svg ${SVG_ATTR}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+      'image': `<svg ${SVG_ATTR}><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>`,
+      'star': `<svg ${SVG_ATTR}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+      'help-circle': `<svg ${SVG_ATTR}><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>`,
+      'map-pin': `<svg ${SVG_ATTR}><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      'globe': `<svg ${SVG_ATTR}><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`,
+      'server': `<svg ${SVG_ATTR}><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>`,
+      'camera': `<svg ${SVG_ATTR}><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>`,
+      'pen-tool': `<svg ${SVG_ATTR}><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>`,
+      'badge-check': `<svg ${SVG_ATTR}><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>`,
+      'clock': `<svg ${SVG_ATTR}><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+      'user': `<svg ${SVG_ATTR}><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+      'mail': `<svg ${SVG_ATTR}><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
+    };
+
     const PAGE_OPTIONS = [
-      { key: 'Home', emoji: '🏠' },
-      { key: 'About', emoji: '👋' },
-      { key: 'Services', emoji: '⚙️' },
-      { key: 'Pricing', emoji: '💰' },
-      { key: 'Contact', emoji: '📞' },
-      { key: 'Gallery', emoji: '🖼️' },
-      { key: 'Reviews', emoji: '⭐' },
-      { key: 'FAQ', emoji: '❓' },
-      { key: 'Blog', emoji: '📰' },
-      { key: 'Locations', emoji: '📍' },
+      { key: 'Home', icon: 'home' },
+      { key: 'About', icon: 'info' },
+      { key: 'Services', icon: 'settings' },
+      { key: 'Pricing', icon: 'tag' },
+      { key: 'Contact', icon: 'phone' },
+      { key: 'Gallery', icon: 'image' },
+      { key: 'Reviews', icon: 'star' },
+      { key: 'FAQ', icon: 'help-circle' },
+      { key: 'Blog', icon: 'newspaper' },
+      { key: 'Locations', icon: 'map-pin' },
     ];
 
     const ASSET_OPTIONS = [
-      'Logo + brand colors',
-      'Domain',
-      'Hosting / current site to migrate',
-      'Photography',
-      'Written copy',
-      'Google Business profile',
+      { label: 'Logo + brand colors', icon: 'image' },
+      { label: 'Domain', icon: 'globe' },
+      { label: 'Hosting / current site to migrate', icon: 'server' },
+      { label: 'Photography', icon: 'camera' },
+      { label: 'Written copy', icon: 'pen-tool' },
+      { label: 'Google Business profile', icon: 'badge-check' },
     ];
 
     const steps = [
       {
         key: 'business',
-        emoji: '🏢',
+        icon: 'building-2',
         kicker: '01 / 06  ·  Tell us who',
         title: "Who's the site for?",
         help: 'Business name, where you operate, what you sell or do. Add your name + email so we can reply.',
         placeholder: 'Bluegrass Family Dental — Bardstown, KY.\nGeneral + cosmetic dentistry, family-friendly.\nSarah Thompson · sarah@bluegrassdental.com',
         prompts: [
-          { text: 'Local service', emoji: '🏪' },
-          { text: 'Nonprofit', emoji: '🤝' },
-          { text: 'Restaurant', emoji: '🍽️' },
-          { text: 'Ecommerce', emoji: '🛒' },
-          { text: 'SaaS', emoji: '💻' },
-          { text: 'Other', emoji: '✨' },
+          { text: 'Local service', icon: 'store' },
+          { text: 'Nonprofit', icon: 'heart-handshake' },
+          { text: 'Restaurant', icon: 'utensils' },
+          { text: 'Ecommerce', icon: 'shopping-cart' },
+          { text: 'SaaS', icon: 'monitor' },
+          { text: 'Other', icon: 'sparkles' },
         ],
       },
       {
         key: 'goal',
-        emoji: '🎯',
+        icon: 'target',
         kicker: '02 / 06  ·  Outcome over aesthetics',
         title: 'What should this site actually do?',
         help: "Pick the result that matters most. Be specific — 'more bookings' beats 'look good'.",
         placeholder: 'Get more booking requests from local families. Right now we lose people to bigger practices because our current site looks 2012.',
         prompts: [
-          { text: 'Book appointments', emoji: '📅' },
-          { text: 'Get quoted leads', emoji: '📨' },
-          { text: 'Drive online sales', emoji: '🛍️' },
-          { text: 'Build trust', emoji: '🤝' },
-          { text: 'Rank locally', emoji: '🔍' },
-          { text: 'Take donations', emoji: '💝' },
+          { text: 'Book appointments', icon: 'calendar-check' },
+          { text: 'Get quoted leads', icon: 'inbox' },
+          { text: 'Drive online sales', icon: 'shopping-bag' },
+          { text: 'Build trust', icon: 'handshake' },
+          { text: 'Rank locally', icon: 'search' },
+          { text: 'Take donations', icon: 'heart' },
         ],
       },
       {
         key: 'audience',
-        emoji: '👥',
+        icon: 'users',
         kicker: '03 / 06  ·  Who you\'re talking to',
         title: "Who needs to trust this site in 5 seconds?",
         help: "Describe the visitor that says 'okay, these are the right people'. What worries them, what wins them over.",
         placeholder: 'Parents 30–55 within 25 miles. Want a clean, warm, non-corporate dentist. Worried about cost and getting treated like a number.',
         prompts: [
-          { text: 'Local families', emoji: '👨‍👩‍👧' },
-          { text: 'Homeowners', emoji: '🏠' },
-          { text: 'Small biz owners', emoji: '💼' },
-          { text: 'Tourists', emoji: '✈️' },
-          { text: 'Donors', emoji: '💝' },
-          { text: 'B2B buyers', emoji: '🏢' },
+          { text: 'Local families', icon: 'users' },
+          { text: 'Homeowners', icon: 'home' },
+          { text: 'Small biz owners', icon: 'briefcase' },
+          { text: 'Tourists', icon: 'plane' },
+          { text: 'Donors', icon: 'heart' },
+          { text: 'B2B buyers', icon: 'building-2' },
         ],
       },
       {
         key: 'pages',
-        emoji: '📄',
+        icon: 'layout',
         kicker: '04 / 06  ·  Sitemap',
         title: 'Pick your pages. Up to 5 included.',
         help: 'Tap the ones you want. Add notes below for must-have sections.',
@@ -874,23 +938,23 @@ const TOP_BUILDS = BUILDS.slice(0, 8);
       },
       {
         key: 'style',
-        emoji: '🎨',
+        icon: 'palette',
         kicker: '05 / 06  ·  Vibe',
         title: 'How should it feel?',
         help: "Three adjectives, two competitor sites you like, one thing you can't stand.",
         placeholder: 'Clean, warm, confident. Like apple.com simplicity with the warmth of magnolianetwork.com. No stock-photo corporate blue. No carousels.',
         prompts: [
-          { text: 'Clean & premium', emoji: '✨' },
-          { text: 'Warm & local', emoji: '🔥' },
-          { text: 'Bold & loud', emoji: '📣' },
-          { text: 'Editorial', emoji: '📰' },
-          { text: 'Minimal', emoji: '⚪' },
-          { text: 'Playful', emoji: '🎈' },
+          { text: 'Clean & premium', icon: 'sparkles' },
+          { text: 'Warm & local', icon: 'flame' },
+          { text: 'Bold & loud', icon: 'megaphone' },
+          { text: 'Editorial', icon: 'newspaper' },
+          { text: 'Minimal', icon: 'circle' },
+          { text: 'Playful', icon: 'smile' },
         ],
       },
       {
         key: 'assets',
-        emoji: '📦',
+        icon: 'package',
         kicker: '06 / 06  ·  What you\'ve got',
         title: "What's already in hand?",
         help: "Tap what you have. Anything missing, we sort it. No extra cost — it's in the $1,500.",
@@ -906,7 +970,7 @@ const TOP_BUILDS = BUILDS.slice(0, 8);
       selectedPills: Object.fromEntries(steps.map(s => [s.key, []])),
       pages: [],
       pagesNotes: '',
-      assets: Object.fromEntries(ASSET_OPTIONS.map(o => [o, false])),
+      assets: Object.fromEntries(ASSET_OPTIONS.map(o => [o.label, false])),
       assetsNotes: '',
       submitted: false,
       brief: null,
@@ -989,7 +1053,7 @@ const TOP_BUILDS = BUILDS.slice(0, 8);
     function renderPagesUI() {
       pageGrid.innerHTML = PAGE_OPTIONS.map(p => {
         const sel = state.pages.includes(p.key) ? 'selected' : '';
-        return `<button type="button" class="page-chip ${sel}" data-page="${p.key}" aria-pressed="${!!sel}"><span>${p.emoji}</span> ${p.key}</button>`;
+        return `<button type="button" class="page-chip ${sel}" data-page="${p.key}" aria-pressed="${!!sel}"><span class="page-icon">${LI[p.icon]}</span> ${p.key}</button>`;
       }).join('');
       pageGrid.querySelectorAll('.page-chip').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1008,8 +1072,8 @@ const TOP_BUILDS = BUILDS.slice(0, 8);
     /* ---------- assets UI ---------- */
     function renderAssetsUI() {
       toggleList.innerHTML = ASSET_OPTIONS.map(opt => {
-        const on = state.assets[opt] ? 'on' : '';
-        return `<button type="button" class="toggle-row ${on}" data-asset="${escapeHtml(opt)}" role="switch" aria-checked="${!!state.assets[opt]}"><span>${opt}</span><span class="switch" aria-hidden="true"></span></button>`;
+        const on = state.assets[opt.label] ? 'on' : '';
+        return `<button type="button" class="toggle-row ${on}" data-asset="${escapeHtml(opt.label)}" role="switch" aria-checked="${!!state.assets[opt.label]}"><span class="asset-icon">${LI[opt.icon]}</span><span>${opt.label}</span><span class="switch" aria-hidden="true"></span></button>`;
       }).join('');
       toggleList.querySelectorAll('.toggle-row').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1036,7 +1100,7 @@ const TOP_BUILDS = BUILDS.slice(0, 8);
     function renderStep() {
       const step = steps[state.current];
       stepContent.innerHTML = `
-        <div class="step-emoji">${step.emoji}</div>
+        <div class="step-emoji">${LI[step.icon]}</div>
         <p class="step-kicker">${escapeHtml(step.kicker)}</p>
         <h2 class="step-title">${escapeHtml(step.title)}</h2>
         <p class="step-help">${escapeHtml(step.help)}</p>
@@ -1078,7 +1142,7 @@ const TOP_BUILDS = BUILDS.slice(0, 8);
         const sel = state.selectedPills[step.key] || [];
         promptWrap.innerHTML = step.prompts.map(p => {
           const isSel = sel.includes(p.text) ? 'selected' : '';
-          return `<button class="prompt-pill ${isSel}" type="button" data-text="${escapeHtml(p.text)}" aria-pressed="${!!isSel}"><span>${p.emoji}</span>${escapeHtml(p.text)}</button>`;
+          return `<button class="prompt-pill ${isSel}" type="button" data-text="${escapeHtml(p.text)}" aria-pressed="${!!isSel}"><span class="pill-icon">${LI[p.icon]}</span>${escapeHtml(p.text)}</button>`;
         }).join('');
         promptWrap.querySelectorAll('.prompt-pill').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -1123,8 +1187,8 @@ const TOP_BUILDS = BUILDS.slice(0, 8);
         return list + (notes ? ' — ' + notes : '');
       }
       if (step.custom === 'assets') {
-        const have = ASSET_OPTIONS.filter(o => state.assets[o]);
-        const missing = ASSET_OPTIONS.filter(o => !state.assets[o]);
+        const have = ASSET_OPTIONS.filter(o => state.assets[o.label]).map(o => o.label);
+        const missing = ASSET_OPTIONS.filter(o => !state.assets[o.label]).map(o => o.label);
         const notes = state.assetsNotes;
         const parts = [];
         parts.push(`Have: ${have.length ? have.join(', ') : 'none'}`);
@@ -1143,7 +1207,7 @@ const TOP_BUILDS = BUILDS.slice(0, 8);
     function buildMessages() {
       return steps.map(s => ({
         role: 'user',
-        content: `${s.emoji} ${s.kicker}: ${getFinalAnswer(s.key)}`,
+        content: `${s.kicker}: ${getFinalAnswer(s.key)}`,
       }));
     }
 
@@ -1205,15 +1269,15 @@ const TOP_BUILDS = BUILDS.slice(0, 8);
 
     /* ---------- brief render + edit ---------- */
     const BRIEF_LABELS = {
-      name: { label: 'Name', icon: '👤' },
-      business: { label: 'Business', icon: '🏢' },
-      contact: { label: 'Contact', icon: '✉️' },
-      goal: { label: 'Goal', icon: '🎯' },
-      audience: { label: 'Audience', icon: '👥' },
-      pages: { label: 'Pages', icon: '📄' },
-      style: { label: 'Style', icon: '🎨' },
-      assets: { label: 'Assets', icon: '📦' },
-      domain: { label: 'Domain', icon: '🌐' },
+      name: { label: 'Name', icon: 'user' },
+      business: { label: 'Business', icon: 'building-2' },
+      contact: { label: 'Contact', icon: 'mail' },
+      goal: { label: 'Goal', icon: 'target' },
+      audience: { label: 'Audience', icon: 'users' },
+      pages: { label: 'Pages', icon: 'layout' },
+      style: { label: 'Style', icon: 'palette' },
+      assets: { label: 'Assets', icon: 'package' },
+      domain: { label: 'Domain', icon: 'globe' },
     };
 
     function renderBrief(brief) {
@@ -1223,7 +1287,7 @@ const TOP_BUILDS = BUILDS.slice(0, 8);
         const meta = BRIEF_LABELS[k];
         return `
           <div class="brief-row" data-k="${k}">
-            <div class="brief-key"><span class="brief-key-icon">${meta.icon}</span>${meta.label}</div>
+            <div class="brief-key"><span class="brief-key-icon">${LI[meta.icon]}</span>${meta.label}</div>
             <div class="brief-val" data-val="${k}">${escapeHtml(state.brief[k])}</div>
             <button class="brief-edit" type="button" aria-label="Edit ${meta.label}" data-edit="${k}">✎</button>
           </div>
@@ -1232,7 +1296,7 @@ const TOP_BUILDS = BUILDS.slice(0, 8);
 
       const timelineRow = `
         <div class="brief-row">
-          <div class="brief-key"><span class="brief-key-icon">⏱️</span>Timeline</div>
+          <div class="brief-key"><span class="brief-key-icon">${LI['clock']}</span>Timeline</div>
           <div class="brief-val">
             <ul class="timeline-list">
               <li><b>Day 1</b>kickoff call/email</li>

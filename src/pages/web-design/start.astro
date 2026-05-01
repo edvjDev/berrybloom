@@ -4,805 +4,1490 @@ import Base from '../../layouts/Base.astro';
 const STRIPE_LINK = 'https://buy.stripe.com/dRmeVd3lm2XL8Pr2TyeUU0I';
 const WEBHOOK_URL = 'https://n8n.berrybloom.agency/webhook/bb-web-design-intake';
 
-const PORTFOLIO = [
-  { name: 'Metal Hall of Fame', url: 'https://metalhalloffame.org', tag: 'Nonprofit' },
-  { name: 'SuperBoxSource', url: 'https://superboxsource.com', tag: 'Ecommerce' },
-  { name: 'Bryan Krausen', url: 'https://krausen.io', tag: 'Personal' },
-  { name: 'Atomic Cool Kartz', url: 'https://atomiccoolkartz.com', tag: 'Ecommerce' },
-  { name: 'Volstead Bourbon', url: 'https://volsteadbourbon.com', tag: 'Bourbon' },
-  { name: 'WhiskMe Transportation', url: 'https://whiskmetransportation.com', tag: 'Transport' },
-  { name: 'KY Earthworks', url: 'https://kyearthworks.com', tag: 'Contractor' },
-  { name: 'Historic Heartland Trails', url: 'https://historicheartlandtrails.com', tag: 'Nonprofit' },
-  { name: 'NeedsDirt', url: 'https://needsdirt.com', tag: 'Agriculture' },
-  { name: 'Best Water Worldwide', url: 'https://bestwaterworldwide.com', tag: 'Health' },
-  { name: "Bud's Produce", url: 'https://budsproduce.com', tag: 'Food' },
-  { name: 'CCS Mechanical', url: 'https://ccsmechanical.com', tag: 'HVAC' },
-  { name: 'Grit Like Britt', url: 'https://gritlikebritt.org', tag: 'Nonprofit' },
-  { name: 'vSeeSource', url: 'https://vseesource.com', tag: 'Ecommerce' },
-  { name: "Greg's Truckload", url: 'https://gregstruckload.com', tag: 'Trucking' },
-  { name: 'Rock Tenders', url: 'https://rocktenders.com', tag: 'Ecommerce' },
-  { name: 'Kee Store', url: 'https://keestore.com', tag: 'Ecommerce' },
-  { name: 'HandlingMaterial', url: 'https://handlingmaterial.app', tag: 'B2B' },
-  { name: 'CareKY', url: 'https://care-ky.com', tag: 'Healthcare' },
-  { name: 'Native Blue Bourbon', url: 'https://nativebluebourbon.com', tag: 'Bourbon' },
-  { name: 'Retail Freak', url: 'https://retailfreak.com', tag: 'Ecommerce' },
-  { name: 'Bourbon City Bistro', url: 'https://bourboncitybistro.com', tag: 'Restaurant' },
-  { name: 'Want This Content', url: 'https://wantthiscontent.com', tag: 'Agency' },
-  { name: 'Financial Admin Pros', url: 'https://financialadminpros.com', tag: 'Finance' },
-  { name: 'AOX Outdoors', url: 'https://aoxoutdoors.com', tag: 'Outdoors' },
-  { name: 'Eye Moolah', url: 'https://eyemoolah.com', tag: 'Finance' },
-  { name: 'Festiventure', url: 'https://festiventure.com', tag: 'Events' },
-  { name: 'Can Buy One', url: 'https://canbuyone.com', tag: 'Ecommerce' },
-  { name: 'This Job Now', url: 'https://thisjobnow.com', tag: 'Jobs' },
-  { name: 'Entertainment Catalyst', url: 'https://entertainmentcatalyst.com', tag: 'Events' },
-  { name: 'Automate TV', url: 'https://automatetv.com', tag: 'Tech' },
-  { name: 'SEO Nose', url: 'https://seonose.com', tag: 'Marketing' },
-  { name: 'Bourbon Voyage', url: 'https://bourbonvoyage.com', tag: 'Tourism' },
-  { name: 'Go To Bourbon', url: 'https://gotobourbon.com', tag: 'Tourism' },
-  { name: 'Back At Me', url: 'https://backatme.com', tag: 'Marketing' },
-  { name: 'Gotta Cab', url: 'https://gottacab.com', tag: 'Transport' },
-  { name: 'Fly By Antiques', url: 'https://flybyantiques.com', tag: 'Retail' },
-  { name: 'More Localer', url: 'https://morelocaler.com', tag: 'Directory' },
-  { name: 'Bardstown Mall', url: 'https://bardstownmall.com', tag: 'Directory' },
-  { name: 'Belleza La Pelle', url: 'https://bellezalapelle.com', tag: 'Beauty' },
-  { name: 'Home Automation HQ', url: 'https://homeautomationsystemhq.com', tag: 'Tech' },
-  { name: 'Grid Griller', url: 'https://gridgriller.com', tag: 'Ecommerce' },
+const BUILDS = [
+  { name: 'Metal Hall of Fame', url: 'https://metalhalloffame.org', tag: 'Nonprofit', shot: '/build-screenshots/metal-hall-of-fame.png' },
+  { name: 'SuperBoxSource', url: 'https://superboxsource.com', tag: 'Ecommerce', shot: '/build-screenshots/superboxsource.png' },
+  { name: 'Bryan Krausen', url: 'https://krausen.io', tag: 'Personal', shot: '/build-screenshots/bryan-krausen.png' },
+  { name: 'Atomic Cool Kartz', url: 'https://atomiccoolkartz.com', tag: 'Ecommerce', shot: '/build-screenshots/atomic-cool-kartz.png' },
+  { name: 'WhiskMe Transportation', url: 'https://whiskmetransportation.com', tag: 'Transport', shot: '/build-screenshots/whiskme-transportation.png' },
+  { name: 'Belleza La Pelle', url: 'https://bellezalapelle.com', tag: 'Beauty', shot: '/build-screenshots/belleza-la-pelle.png' },
+  { name: 'Volstead Bourbon', url: 'https://volsteadbourbon.com', tag: 'Bourbon', shot: '/build-screenshots/volstead-bourbon.png' },
+  { name: 'KY Earthworks', url: 'https://kyearthworks.com', tag: 'Contractor', shot: '/build-screenshots/ky-earthworks.png' },
+  { name: 'Historic Heartland Trails', url: 'https://historicheartlandtrails.com', tag: 'Nonprofit', shot: '/build-screenshots/historic-heartland.png' },
+  { name: 'NeedsDirt', url: 'https://needsdirt.com', tag: 'Agriculture', shot: '/build-screenshots/needsdirt.png' },
+  { name: 'Best Water Worldwide', url: 'https://bestwaterworldwide.com', tag: 'Health', shot: '/build-screenshots/best-water-worldwide.png' },
+  { name: "Bud's Produce", url: 'https://budsproduce.com', tag: 'Food', shot: '/build-screenshots/buds-produce.png' },
+  { name: 'CCS Mechanical', url: 'https://ccsmechanical.com', tag: 'HVAC', shot: '/build-screenshots/ccs-mechanical.png' },
+  { name: 'Grit Like Britt', url: 'https://gritlikebritt.org', tag: 'Nonprofit', shot: '/build-screenshots/grit-like-britt.png' },
+  { name: 'vSeeSource', url: 'https://vseesource.com', tag: 'Ecommerce', shot: '/build-screenshots/vsee-source.png' },
+  { name: "Greg's Truckload", url: 'https://gregstruckload.com', tag: 'Trucking', shot: '/build-screenshots/gregs-truckload.png' },
+  { name: 'Rock Tenders', url: 'https://rocktenders.com', tag: 'Ecommerce', shot: '/build-screenshots/rock-tenders.png' },
+  { name: 'Kee Store', url: 'https://keestore.com', tag: 'Ecommerce', shot: '/build-screenshots/kee-store.png' },
+  { name: 'HandlingMaterial', url: 'https://handlingmaterial.app', tag: 'B2B', shot: '/build-screenshots/handlingmaterial.png' },
+  { name: 'Native Blue Bourbon', url: 'https://nativebluebourbon.com', tag: 'Bourbon', shot: '/build-screenshots/native-blue-bourbon.png' },
 ];
+
+const TOP_BUILDS = BUILDS.slice(0, 8);
 ---
 <Base
   title="Start Your Project — BerryBloom Agency"
-  description="Tell us about your project. Our AI intake specialist will gather what we need, generate a project brief, and then you pay to get started."
+  description="Build your website brief in 60 seconds. $1,500 flat rate. No calls, no fluff."
   canonical="https://berrybloom.agency/web-design/start"
 >
-  <style>
+  <style is:global>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --pink: #ff3374;
-      --pink-dim: rgba(255,51,116,0.10);
-      --black: #0d0d0d;
-      --charcoal: #1a1a1a;
-      --charcoal-mid: #1e1e1e;
-      --border: rgba(255,255,255,0.08);
-      --text-dim: rgba(255,255,255,0.45);
+      --pink-soft: #ff5a8e;
+      --pink-dim: rgba(255, 51, 116, 0.10);
+      --pink-glow: rgba(255, 51, 116, 0.45);
+      --black: #080808;
+      --surface: rgba(255, 255, 255, 0.03);
+      --surface-2: rgba(255, 255, 255, 0.045);
+      --surface-hover: rgba(255, 255, 255, 0.06);
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.14);
+      --muted: rgba(255, 255, 255, 0.50);
+      --faint: rgba(255, 255, 255, 0.20);
       --white: #ffffff;
+      --amber: #e8b923;
+      --mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
     }
+
+    html { background: var(--black); }
     body {
-      font-family: 'DM Sans', -apple-system, sans-serif;
-      background: var(--black);
+      min-height: 100vh;
+      font-family: 'DM Sans', sans-serif;
+      background: radial-gradient(ellipse at 50% -10%, rgba(255, 51, 116, 0.12), transparent 60%), linear-gradient(180deg, #070707 0%, #0d0d0d 100%);
       color: var(--white);
       -webkit-font-smoothing: antialiased;
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
     }
 
-    /* NAV */
     nav {
-      flex-shrink: 0;
-      padding: 18px 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px clamp(18px, 4vw, 40px);
+      border-bottom: 1px solid var(--line);
+      background: rgba(8, 8, 8, 0.75);
+      backdrop-filter: blur(16px);
     }
     .nav-logo {
-      font-family: 'Red Hat Display', sans-serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--white);
-      text-decoration: none;
+      font-family: 'Red Hat Display', sans-serif; font-weight: 900; font-size: 1.05rem;
+      letter-spacing: -0.03em; color: var(--white); text-decoration: none;
     }
     .nav-logo span { color: var(--pink); }
-    .nav-back {
-      font-size: 0.82rem;
-      color: var(--text-dim);
-      text-decoration: none;
-      transition: color 0.2s;
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .nav-step {
+      display: none; font-family: var(--mono); font-size: 0.7rem;
+      color: var(--muted); letter-spacing: 0.06em;
     }
+    .nav-step.show { display: inline-flex; }
+    .nav-step b { color: var(--white); font-weight: 700; }
+    .nav-back { color: var(--muted); font-size: 0.8rem; text-decoration: none; transition: color 0.2s; }
     .nav-back:hover { color: var(--white); }
 
-    /* LAYOUT */
-    .main {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      min-height: 0;
-    }
+    .shell { width: min(1180px, 100%); margin: 0 auto; padding: 48px clamp(20px, 4vw, 48px) 80px; }
 
-    /* SIDEBAR */
-    .sidebar {
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+    /* Hero */
+    .hero { text-align: center; max-width: 680px; margin: 0 auto 28px; }
+    .hero-glyph {
+      width: 56px; height: 56px; margin: 0 auto 18px;
+      display: block;
+      animation: glyph-pulse 3.2s ease-in-out infinite;
     }
-    .sidebar-top {
-      padding: 28px 24px 20px;
-      border-bottom: 1px solid var(--border);
+    @keyframes glyph-pulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(255,51,116,0.0)); }
+      50% { transform: scale(1.04); filter: drop-shadow(0 6px 24px rgba(255,51,116,0.45)); }
     }
-    .sidebar-top h2 {
-      font-family: 'Red Hat Display', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-    .sidebar-top p {
-      font-size: 0.8rem;
-      color: var(--text-dim);
-      line-height: 1.5;
-    }
-    .sidebar-label {
-      padding: 16px 24px 10px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.25);
-    }
-    .portfolio-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 0 12px 12px;
-    }
-    .portfolio-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 8px;
-      text-decoration: none;
-      color: var(--white);
-      transition: background 0.15s;
-    }
-    .portfolio-item:hover { background: rgba(255,255,255,0.04); }
-    .portfolio-item-name {
-      font-size: 0.85rem;
-      font-weight: 500;
-      margin-bottom: 2px;
-    }
-    .portfolio-item-url {
-      font-size: 0.72rem;
-      color: var(--text-dim);
-    }
-    .portfolio-tag {
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--pink);
-      background: var(--pink-dim);
-      padding: 3px 7px;
-      border-radius: 4px;
-      flex-shrink: 0;
-    }
-    .sidebar-hint {
-      padding: 12px 24px 20px;
-      font-size: 0.75rem;
-      color: rgba(255,255,255,0.2);
-      line-height: 1.5;
-      border-top: 1px solid var(--border);
-    }
-
-    /* CHAT PANEL */
-    .chat-panel {
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-    .chat-header {
-      flex-shrink: 0;
-      padding: 20px 28px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .sam-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--pink-dim);
-      border: 1.5px solid var(--pink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Red Hat Display', sans-serif;
-      font-weight: 700;
-      font-size: 0.85rem;
-      color: var(--pink);
-      flex-shrink: 0;
-    }
-    .chat-header-text h3 {
-      font-size: 0.9rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-    .chat-header-text p {
-      font-size: 0.75rem;
-      color: var(--text-dim);
-    }
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22c55e;
-      flex-shrink: 0;
-    }
-
-    /* MESSAGES */
-    .messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 24px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      scroll-behavior: smooth;
-    }
-    .msg {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      max-width: 640px;
-    }
-    .msg.user {
-      flex-direction: row-reverse;
-      margin-left: auto;
-    }
-    .msg-avatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-    .msg.sam .msg-avatar {
-      background: var(--pink-dim);
-      border: 1px solid rgba(255,51,116,0.3);
-      color: var(--pink);
-    }
-    .msg.user .msg-avatar {
-      background: rgba(255,255,255,0.08);
-      color: rgba(255,255,255,0.5);
-    }
-    .msg-content {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .msg-name {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-    .msg.sam .msg-name {
-      color: var(--pink);
-    }
-    .msg.user .msg-name {
-      color: rgba(255,255,255,0.3);
-      text-align: right;
-    }
-    .msg-bubble {
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      line-height: 1.6;
-      font-weight: 300;
-    }
-    .msg.sam .msg-bubble {
-      background: rgba(255,51,116,0.07);
-      border: 1px solid rgba(255,51,116,0.18);
-      border-left: 3px solid var(--pink);
-      border-top-left-radius: 4px;
-      color: rgba(255,255,255,0.92);
-    }
-    .msg.user .msg-bubble {
-      background: rgba(255,255,255,0.09);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-top-right-radius: 4px;
-      color: var(--white);
-    }
-
-    /* BRIEF CARD */
-    .brief-card {
-      background: var(--charcoal-mid);
-      border: 1px solid rgba(255,51,116,0.25);
-      border-radius: 12px;
-      padding: 20px 22px;
-      margin-top: 4px;
-      max-width: 500px;
-    }
-    .brief-card h4 {
-      font-family: 'Red Hat Display', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--pink);
+    .hero-eyebrow {
+      display: inline-block;
+      color: var(--muted); font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
       margin-bottom: 14px;
     }
-    .brief-row {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 8px;
-      font-size: 0.84rem;
+    .hero h1 {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: clamp(2rem, 5.5vw, 3.4rem);
+      line-height: 1.05; letter-spacing: -0.05em;
+      margin-bottom: 14px;
     }
-    .brief-row:last-child { margin-bottom: 0; }
-    .brief-key {
-      color: var(--text-dim);
-      font-weight: 500;
-      min-width: 72px;
-      flex-shrink: 0;
+    .hero p {
+      color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.15rem);
+      line-height: 1.55; max-width: 520px; margin: 0 auto 20px;
     }
-    .brief-val { color: var(--white); font-weight: 300; }
+    .price-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 16px; border-radius: 999px;
+      background: var(--pink-dim); border: 1px solid rgba(255, 51, 116, 0.28);
+      font-family: 'Red Hat Display', sans-serif;
+    }
+    .price-badge strong { font-size: 1.4rem; letter-spacing: -0.04em; }
+    .price-badge span { color: var(--muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 
-    /* PAY BUTTON */
+    .trust-pills {
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+      gap: 6px 12px; margin-top: 16px;
+      color: var(--muted); font-size: 0.78rem;
+    }
+    .trust-pills span { display: inline-flex; align-items: center; gap: 4px; }
+    .trust-pills .dot-sep { opacity: 0.4; }
+
+    .test-badge {
+      display: none; margin-top: 12px;
+      color: var(--amber); border: 1px solid rgba(232, 185, 35, 0.30);
+      background: rgba(232, 185, 35, 0.08); border-radius: 999px;
+      padding: 5px 12px; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+
+    /* What you get */
+    .whatyouget { max-width: 720px; margin: 0 auto 40px; }
+    .whatyouget-toggle {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; appearance: none; -webkit-appearance: none;
+      padding: 14px 18px; border-radius: 14px;
+      border: 1px solid var(--line); background: var(--surface);
+      color: var(--white); cursor: pointer;
+      font: 700 0.92rem/1 'DM Sans', sans-serif;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .whatyouget-toggle:hover { border-color: var(--line-strong); background: var(--surface-hover); }
+    .whatyouget-toggle .chev { color: var(--muted); transition: transform 0.3s ease; font-size: 0.9rem; }
+    .whatyouget.open .whatyouget-toggle .chev { transform: rotate(180deg); }
+    .whatyouget-panel {
+      overflow: hidden; max-height: 0; opacity: 0;
+      transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
+    }
+    .whatyouget.open .whatyouget-panel {
+      max-height: 600px; opacity: 1;
+      padding-top: 14px;
+    }
+    .whatyouget-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px;
+      padding: 18px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--line);
+    }
+    .whatyouget-grid li {
+      list-style: none; display: flex; gap: 10px;
+      color: rgba(255,255,255,0.82); font-size: 0.92rem; line-height: 1.45;
+    }
+    .whatyouget-grid li::before {
+      content: '✓'; color: var(--pink); font-weight: 900; flex-shrink: 0;
+    }
+    .whatyouget-foot {
+      margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+      color: var(--muted); font-size: 0.82rem; line-height: 1.5;
+      background: rgba(255,51,116,0.04); border: 1px dashed rgba(255,51,116,0.25);
+    }
+    @media (max-width: 600px) {
+      .whatyouget-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Progress segmented */
+    .progress-meta {
+      max-width: 640px; margin: 0 auto 8px;
+      color: var(--muted); font-size: 0.74rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      font-family: var(--mono);
+    }
+    .progress-meta strong { color: var(--white); font-weight: 700; }
+    .progress-bar {
+      display: flex; gap: 4px; max-width: 640px;
+      margin: 0 auto 32px;
+    }
+    .progress-seg {
+      flex: 1; height: 4px; border-radius: 2px;
+      background: rgba(255, 255, 255, 0.06);
+      position: relative; overflow: hidden;
+      transition: background 0.3s ease;
+    }
+    .progress-seg.done { background: var(--pink); }
+    .progress-seg.active { background: var(--pink); }
+    .progress-seg.active::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+      animation: shimmer 1.6s linear infinite;
+    }
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* Step */
+    .step-body { display: none; max-width: 640px; margin: 0 auto; }
+    .step-body.active { display: block; animation: fadeIn 0.35s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .step-emoji { font-size: 2rem; margin-bottom: 12px; }
+    .step-kicker {
+      color: var(--pink); font-size: 0.7rem; font-weight: 900;
+      letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .step-title {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: clamp(1.6rem, 4.5vw, 2.6rem);
+      line-height: 1.1; letter-spacing: -0.04em; margin-bottom: 8px;
+    }
+    .step-help {
+      color: var(--muted); font-size: 0.96rem; line-height: 1.55; margin-bottom: 22px;
+    }
+
+    /* Selected chips above textarea */
+    .selected-chips {
+      display: none; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+    }
+    .selected-chips.show { display: flex; }
+    .selected-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: 999px;
+      background: var(--pink-dim); border: 1px solid rgba(255,51,116,0.4);
+      color: var(--white); font-size: 0.74rem; font-weight: 700;
+    }
+
+    .answer {
+      width: 100%; min-height: 110px; max-height: 360px; overflow: hidden;
+      padding: 16px 18px; border: 1px solid var(--line);
+      border-radius: 14px; color: var(--white);
+      background: var(--surface); outline: none;
+      font: 300 1rem/1.6 'DM Sans', sans-serif;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .answer:focus {
+      border-color: rgba(255, 51, 116, 0.45); background: rgba(0, 0, 0, 0.20);
+      box-shadow: 0 0 0 3px rgba(255, 51, 116, 0.06);
+    }
+    .answer::placeholder { color: rgba(255, 255, 255, 0.18); white-space: pre-line; }
+
+    .answer-meta {
+      display: flex; justify-content: flex-end;
+      margin-top: 6px;
+    }
+    .char-counter {
+      font-family: var(--mono); font-size: 0.72rem;
+      color: var(--faint); letter-spacing: 0.04em;
+    }
+    .char-counter.warn { color: var(--amber); }
+
+    .quick-prompts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .prompt-pill {
+      appearance: none; -webkit-appearance: none; -moz-appearance: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--line); background: var(--surface);
+      color: var(--muted); border-radius: 999px;
+      padding: 7px 14px 7px 12px; font: 600 0.8rem/1 'DM Sans', sans-serif;
+      cursor: pointer; transition: all 0.2s ease;
+      user-select: none; -webkit-tap-highlight-color: transparent; outline: none; margin: 0;
+    }
+    .prompt-pill:hover { color: #fff; border-color: rgba(255,51,116,0.35); background: var(--pink-dim); transform: translateY(-1px); }
+    .prompt-pill:active { transform: translateY(0); }
+    .prompt-pill.selected {
+      background: var(--pink-dim);
+      border-color: rgba(255,51,116,0.5);
+      color: #fff;
+    }
+    .prompt-pill.selected::before { content: '✓'; color: var(--pink); font-weight: 900; margin-right: 2px; }
+    .prompt-pill:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+
+    /* Page chips (step 4) */
+    .page-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 8px; margin-bottom: 14px;
+    }
+    .page-chip {
+      appearance: none; -webkit-appearance: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 12px 10px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--surface);
+      color: var(--muted); cursor: pointer;
+      font: 700 0.84rem/1 'DM Sans', sans-serif;
+      transition: all 0.2s ease;
+    }
+    .page-chip:hover { color: #fff; border-color: rgba(255,51,116,0.35); background: var(--pink-dim); }
+    .page-chip.selected {
+      color: #fff; background: var(--pink-dim); border-color: rgba(255,51,116,0.55);
+    }
+    .page-chip.selected::before {
+      content: '✓'; color: var(--pink); font-weight: 900; margin-right: 2px;
+    }
+    .page-chip:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+    .page-counter {
+      font-family: var(--mono); font-size: 0.78rem;
+      color: var(--muted); margin-bottom: 14px;
+    }
+    .page-counter strong { color: var(--white); font-weight: 700; }
+    .page-counter.warn { color: var(--amber); }
+    .page-counter.warn strong { color: var(--amber); }
+    .page-warn {
+      display: none; margin-bottom: 12px; font-size: 0.82rem;
+      color: var(--amber); line-height: 1.45;
+    }
+    .page-warn.show { display: block; }
+
+    /* Toggles (step 6) */
+    .toggle-list {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px;
+      margin-bottom: 14px;
+    }
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 11px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--surface);
+      color: rgba(255,255,255,0.85); font-size: 0.9rem;
+      cursor: pointer; user-select: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .toggle-row:hover { border-color: var(--line-strong); }
+    .toggle-row.on { border-color: rgba(255,51,116,0.45); background: var(--pink-dim); }
+    .switch {
+      position: relative; flex-shrink: 0;
+      width: 38px; height: 22px; border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      transition: background 0.2s ease;
+    }
+    .switch::after {
+      content: ''; position: absolute; top: 2px; left: 2px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #fff; transition: transform 0.22s ease;
+    }
+    .toggle-row.on .switch { background: var(--pink); }
+    .toggle-row.on .switch::after { transform: translateX(16px); }
+    .toggle-empty {
+      display: none; margin-bottom: 12px;
+      font-style: italic; color: var(--muted); font-size: 0.86rem;
+    }
+    .toggle-empty.show { display: block; }
+    @media (max-width: 600px) {
+      .toggle-list { grid-template-columns: 1fr; }
+    }
+
+    .field-label {
+      display: block; color: var(--muted); font-size: 0.8rem;
+      font-weight: 700; letter-spacing: 0.04em; margin-bottom: 8px;
+    }
+
+    .actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
+    .btn {
+      min-height: 46px; border: 0; border-radius: 999px;
+      padding: 0 22px; font: 800 0.84rem/1 'DM Sans', sans-serif;
+      cursor: pointer; transition: transform 0.2s, opacity 0.2s;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.30; cursor: not-allowed; }
+    .btn-secondary { color: var(--muted); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
+    .btn-primary { color: var(--white); background: var(--pink); box-shadow: 0 12px 32px rgba(255, 51, 116, 0.20); }
+    .btn:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+
+    .save-later {
+      display: none; text-align: center; margin-top: 12px;
+    }
+    .save-later.show { display: block; }
+    .save-later button {
+      appearance: none; background: none; border: 0;
+      color: var(--muted); font-size: 0.8rem; cursor: pointer;
+      padding: 6px 10px;
+    }
+    .save-later button:hover { color: var(--white); }
+
+    /* Generating card */
+    .generating { display: none; margin-top: 22px; }
+    .generating.active { display: block; animation: fadeIn 0.3s ease; }
+    .generating-card {
+      padding: 18px 20px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--line);
+    }
+    .gen-line {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 0.86rem;
+      color: var(--faint); padding: 6px 0;
+      transition: color 0.3s ease, opacity 0.3s ease;
+    }
+    .gen-line .glyph { width: 16px; display: inline-flex; justify-content: center; }
+    .gen-line.active { color: var(--pink); }
+    .gen-line.active .glyph { animation: pulse 0.9s ease-in-out infinite; }
+    .gen-line.done { color: var(--pink-soft); }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .error { display: none; margin-top: 16px; padding: 12px 14px; border-radius: 12px; color: #ffb4c8; background: rgba(255, 51, 116, 0.06); border: 1px solid rgba(255, 51, 116, 0.18); font-size: 0.86rem; line-height: 1.5; }
+    .error.active { display: block; }
+
+    /* Result */
+    .result { display: none; max-width: 720px; margin: 0 auto; }
+    .result.active { display: block; animation: fadeIn 0.4s ease; }
+    .result-header {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+    }
+    .result-header h2 {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+    .result-actions { display: flex; gap: 8px; }
+    .ghost-btn {
+      appearance: none; background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line); color: var(--muted);
+      padding: 7px 12px; border-radius: 999px;
+      font: 700 0.78rem/1 'DM Sans', sans-serif; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .ghost-btn:hover { color: #fff; border-color: var(--line-strong); background: var(--surface-hover); }
+
+    .result-copy { color: var(--muted); font-size: 0.94rem; line-height: 1.55; margin-bottom: 22px; }
+
+    .brief-card {
+      padding: 22px;
+      border: 1px solid transparent;
+      border-radius: 16px;
+      background:
+        linear-gradient(#0a0a0a, #0a0a0a) padding-box,
+        linear-gradient(135deg, rgba(255,51,116,0.6), rgba(255,51,116,0.1)) border-box;
+    }
+    .brief-row {
+      display: grid; grid-template-columns: 130px 1fr auto; gap: 12px;
+      align-items: start; font-size: 0.92rem; line-height: 1.5;
+      padding: 11px 0;
+    }
+    .brief-row:not(:last-child) { border-bottom: 1px solid rgba(255, 255, 255, 0.04); }
+    .brief-key { color: var(--faint); font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .brief-key-icon { font-size: 1rem; }
+    .brief-val {
+      color: rgba(255, 255, 255, 0.88);
+      outline: none; border-radius: 6px;
+      padding: 2px 4px; margin: -2px -4px;
+      transition: background 0.2s, box-shadow 0.2s;
+      white-space: pre-wrap;
+    }
+    .brief-val[contenteditable="true"] {
+      background: rgba(255,51,116,0.06);
+      box-shadow: 0 0 0 1px rgba(255,51,116,0.4);
+    }
+    .brief-edit {
+      appearance: none; background: none; border: 0;
+      color: var(--faint); cursor: pointer; padding: 4px;
+      opacity: 0; transition: opacity 0.2s, color 0.2s;
+      align-self: center;
+    }
+    .brief-row:hover .brief-edit { opacity: 1; }
+    .brief-edit:hover { color: var(--pink); }
+
+    .timeline-list {
+      list-style: none; padding: 4px 0 0; margin: 4px 0 0;
+      display: grid; gap: 4px;
+    }
+    .timeline-list li {
+      font-family: var(--mono); font-size: 0.82rem;
+      color: rgba(255,255,255,0.78);
+    }
+    .timeline-list li b { color: var(--pink); font-weight: 700; margin-right: 8px; }
+
+    .trust-strip {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 14px; flex-wrap: wrap; margin: 22px 0;
+      padding: 14px 18px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--line);
+      font-size: 0.84rem; color: rgba(255,255,255,0.78);
+    }
+    .trust-strip > div { display: inline-flex; align-items: center; gap: 6px; }
+    .trust-strip span { color: var(--muted); }
+
     .pay-block {
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-width: 500px;
+      display: flex; flex-direction: column; gap: 10px;
+      margin-top: 14px;
     }
     .btn-pay {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--pink);
-      color: var(--white);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 14px 28px;
-      border-radius: 8px;
-      transition: opacity 0.2s;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 100%; min-height: 54px; padding: 0 22px;
+      border-radius: 999px;
+      color: var(--white); background: var(--pink); text-decoration: none;
+      font: 900 0.95rem/1 'DM Sans', sans-serif;
+      box-shadow: 0 14px 40px rgba(255, 51, 116, 0.30);
+      transition: transform 0.2s;
     }
-    .btn-pay:hover { opacity: 0.88; }
-    .pay-note {
-      font-size: 0.75rem;
-      color: var(--text-dim);
+    .btn-pay:hover { transform: translateY(-1px); }
+    .pay-note { color: var(--muted); font-size: 0.78rem; line-height: 1.5; text-align: center; }
+    .pay-secondary {
+      display: block; text-align: center;
+      color: var(--muted); font-size: 0.84rem;
+      text-decoration: none; padding: 6px;
+      transition: color 0.2s;
+    }
+    .pay-secondary:hover { color: var(--white); }
+
+    .next-block {
+      margin-top: 22px; padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--line);
+    }
+    .next-block-title {
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+    }
+    .next-block ol {
+      list-style: none; counter-reset: nx; padding: 0; margin: 0;
+      display: grid; gap: 6px;
+    }
+    .next-block li {
+      counter-increment: nx; padding-left: 28px; position: relative;
+      font-size: 0.86rem; line-height: 1.5; color: rgba(255,255,255,0.82);
+    }
+    .next-block li::before {
+      content: counter(nx);
+      position: absolute; left: 0; top: 0;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--pink-dim); color: var(--pink);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 900;
     }
 
-    /* TYPING */
-    .typing-dots {
-      display: flex;
-      gap: 4px;
-      align-items: center;
-      padding: 14px 16px;
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      padding: 10px 18px; border-radius: 999px;
+      background: rgba(20, 20, 20, 0.96); border: 1px solid var(--line-strong);
+      color: var(--white); font-size: 0.84rem; font-weight: 600;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 100;
     }
-    .typing-dots span {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.3);
-      animation: dot-pulse 1.2s infinite ease-in-out;
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Builds section */
+    .builds-section { margin-top: 90px; }
+    .builds-header { text-align: center; margin-bottom: 32px; }
+    .builds-header h2 {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -0.03em; margin-bottom: 6px;
     }
-    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
-    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
-    @keyframes dot-pulse {
-      0%, 80%, 100% { opacity: 0.3; transform: scale(0.9); }
-      40% { opacity: 1; transform: scale(1.1); }
+    .builds-header p { color: var(--muted); font-size: 0.92rem; }
+    .builds-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+    }
+    .build-card {
+      display: block; overflow: hidden;
+      border-radius: 18px;
+      background: var(--surface); border: 1px solid var(--line);
+      color: var(--white); text-decoration: none;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+    .build-card:hover {
+      border-color: rgba(255, 51, 116, 0.30);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+    .build-shot {
+      position: relative; aspect-ratio: 16 / 10;
+      overflow: hidden; background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--line);
+    }
+    .build-shot img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      opacity: 0.86; transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .build-card:hover .build-shot img { transform: scale(1.04); opacity: 1; }
+    .build-info { min-width: 0; padding: 13px 14px 14px; }
+    .build-top { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .build-name { font-weight: 800; font-size: 0.86rem; line-height: 1.25; }
+    .build-url { color: var(--faint); font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .build-tag {
+      margin-left: auto; flex-shrink: 0;
+      color: var(--pink); background: var(--pink-dim); border-radius: 999px;
+      padding: 4px 7px; font-size: 0.58rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .builds-foot {
+      text-align: center; margin-top: 26px;
+    }
+    .builds-foot a {
+      color: var(--muted); font-size: 0.88rem; font-weight: 700;
+      text-decoration: none; transition: color 0.2s;
+    }
+    .builds-foot a:hover { color: var(--pink); }
+
+    @media (max-width: 1050px) {
+      .builds-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
-    /* INPUT */
-    .input-area {
-      flex-shrink: 0;
-      padding: 16px 28px 20px;
-      border-top: 1px solid var(--border);
-    }
-    .input-row {
-      display: flex;
-      gap: 10px;
-      align-items: flex-end;
-    }
-    .input-box {
-      flex: 1;
-      background: var(--charcoal);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 16px;
-      color: var(--white);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 300;
-      resize: none;
-      outline: none;
-      line-height: 1.5;
-      min-height: 44px;
-      max-height: 120px;
-      overflow-y: auto;
-      transition: border-color 0.2s;
-    }
-    .input-box::placeholder { color: rgba(255,255,255,0.2); }
-    .input-box:focus { border-color: rgba(255,255,255,0.18); }
-    .send-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: var(--pink);
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.2s;
-      flex-shrink: 0;
-    }
-    .send-btn:hover { opacity: 0.85; }
-    .send-btn:disabled { opacity: 0.3; cursor: not-allowed; }
-    .send-btn svg {
-      width: 18px;
-      height: 18px;
-      stroke: white;
-      stroke-width: 2;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+    @media (max-width: 760px) {
+      .builds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    /* SIDEBAR TOGGLE (mobile only) */
-    .sidebar-toggle {
-      display: none;
+    @media (max-width: 600px) {
+      .hero { text-align: left; }
+      .hero p { margin-left: 0; }
+      .hero-glyph { margin-left: 0; }
+      .trust-pills { justify-content: flex-start; }
+      .actions {
+        position: fixed; left: 0; right: 0; bottom: 0;
+        padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px));
+        background: rgba(8,8,8,0.92); backdrop-filter: blur(14px);
+        border-top: 1px solid var(--line);
+        margin-top: 0; z-index: 30;
+        flex-direction: row;
+      }
+      .btn { flex: 1; }
+      .shell { padding-bottom: 140px; }
+      .save-later { padding-bottom: 0; }
+      .brief-row { grid-template-columns: 110px 1fr auto; gap: 8px; }
+      .brief-edit { opacity: 1; }
+      .builds-grid { grid-template-columns: 1fr; }
+      .trust-strip { flex-direction: column; align-items: flex-start; gap: 6px; }
     }
 
-    /* MOBILE */
-    @media (max-width: 768px) {
-      body { overflow: auto; height: auto; }
-      .main { grid-template-columns: 1fr; height: auto; display: flex; flex-direction: column; }
-      /* Chat first on mobile */
-      .chat-panel { order: 1; min-height: 85dvh; }
-      .sidebar {
-        order: 2;
-        border-right: none;
-        border-top: 1px solid var(--border);
-        border-bottom: none;
-        overflow: hidden;
-        transition: max-height 0.3s ease;
-        /* Collapsed by default — JS will toggle class */
-        max-height: 56px;
-      }
-      .sidebar.sidebar-expanded {
-        max-height: 420px;
-      }
-      .sidebar-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 12px 16px;
-      }
-      .sidebar-top-text h2 { font-size: 0.9rem; margin-bottom: 0; }
-      .sidebar-top-text p { display: none; }
-      .sidebar-toggle {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        background: rgba(255,255,255,0.05);
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        padding: 5px 10px;
-        color: var(--text-dim);
-        font-family: 'DM Sans', sans-serif;
-        font-size: 0.75rem;
-        cursor: pointer;
-        transition: color 0.2s, background 0.2s;
-        flex-shrink: 0;
-      }
-      .sidebar-toggle:hover { color: var(--white); background: rgba(255,255,255,0.08); }
-      nav { padding: 14px 20px; }
-      .messages { padding: 16px 20px; }
-      .input-area { padding: 12px 20px 16px; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-glyph, .progress-seg.active::after, .gen-line.active .glyph { animation: none; }
     }
   </style>
 
   <nav>
     <a href="/" class="nav-logo">Berry<span>Bloom</span></a>
-    <a href="/web-design" class="nav-back">← Back</a>
+    <div class="nav-right">
+      <span class="nav-step" id="nav-step">Step <b id="nav-step-n">1</b>/6</span>
+      <a href="/web-design" class="nav-back">Back to $1,500 website</a>
+    </div>
   </nav>
 
-  <div class="main">
-    <!-- SIDEBAR: portfolio examples -->
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-top">
-        <div class="sidebar-top-text">
-          <h2>Examples of our work</h2>
-          <p>Click any to open it. Feel free to mention what you like about them.</p>
-        </div>
-        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle examples">
-          <svg id="toggle-icon" viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          <span id="toggle-label">Browse examples</span>
-        </button>
+  <main class="shell">
+    <div class="hero">
+      <svg class="hero-glyph" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="bb-glyph" x1="0" y1="0" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#ff5a8e"/>
+            <stop offset="1" stop-color="#ff3374"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="52" height="52" rx="14" fill="url(#bb-glyph)"/>
+        <path d="M16 36 L28 16 L40 36" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+        <circle cx="28" cy="40" r="2.4" fill="white"/>
+      </svg>
+      <span class="hero-eyebrow">$1,500 flat · 1-week delivery</span>
+      <h1>A real website,<br>briefed in 60 seconds.</h1>
+      <p>Six questions. We turn them into a build-ready brief. You only pay when it looks right.</p>
+      <div class="price-badge"><strong>$1,500</strong><span>Flat. No upsells. No retainers.</span></div>
+      <div class="trust-pills">
+        <span>★★★★★ 20+ live builds</span>
+        <span class="dot-sep">·</span>
+        <span>🇺🇸 US-based team</span>
+        <span class="dot-sep">·</span>
+        <span>↻ 1-week delivery</span>
       </div>
-      <div class="sidebar-label">Recent projects</div>
-      <div class="portfolio-list">
-        {PORTFOLIO.map(site => (
-          <a href={site.url} target="_blank" rel="noopener" class="portfolio-item">
-            <div>
-              <div class="portfolio-item-name">{site.name}</div>
-              <div class="portfolio-item-url">{site.url.replace('https://','')}</div>
+      <div class="test-badge" id="test-badge">Test Mode</div>
+    </div>
+
+    <section class="whatyouget open" id="whatyouget">
+      <button class="whatyouget-toggle" type="button" id="whatyouget-toggle" aria-expanded="true" aria-controls="whatyouget-panel">
+        <span>What you get for $1,500</span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="whatyouget-panel" id="whatyouget-panel">
+        <ul class="whatyouget-grid">
+          <li>Up to 5 custom-designed pages (no templates)</li>
+          <li>Mobile-first, fast, SEO-ready</li>
+          <li>Copywriting polished from your brief</li>
+          <li>Contact form + booking link wired up</li>
+          <li>Domain + hosting setup (or migration)</li>
+          <li>Google Business + analytics connected</li>
+          <li>1-week delivery, 2 rounds of revisions</li>
+          <li>Source code yours forever</li>
+        </ul>
+        <p class="whatyouget-foot">If we can't build it for $1,500, we'll tell you in 24h and refund. No awkward calls.</p>
+      </div>
+    </section>
+
+    <p class="progress-meta" id="progress-meta">Step <strong>1</strong> of 6 · ~75s left</p>
+    <div class="progress-bar" id="progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1"></div>
+
+    <section class="step-body active" id="builder-card">
+      <div id="step-content"></div>
+
+      <!-- Step 4 custom UI -->
+      <div id="pages-ui" style="display:none;">
+        <div class="page-grid" id="page-grid"></div>
+        <p class="page-counter" id="page-counter"><strong>0</strong> of 5 selected</p>
+        <p class="page-warn" id="page-warn">Heads up — over 5 pages. Extras quoted in your brief review.</p>
+      </div>
+
+      <!-- Step 6 custom UI -->
+      <div id="assets-ui" style="display:none;">
+        <div class="toggle-list" id="toggle-list"></div>
+        <p class="toggle-empty" id="toggle-empty">All good — we'll handle it all from scratch.</p>
+      </div>
+
+      <div class="selected-chips" id="selected-chips"></div>
+
+      <label class="field-label" id="answer-label" for="answer" style="display:none;">Anything that needs to be on a specific page?</label>
+      <textarea class="answer" id="answer" rows="4"></textarea>
+      <div class="answer-meta">
+        <span class="char-counter" id="char-counter">0 / 600</span>
+      </div>
+
+      <div class="quick-prompts" id="quick-prompts"></div>
+
+      <div class="actions">
+        <button class="btn btn-secondary" id="back-btn" type="button">Back</button>
+        <button class="btn btn-primary" id="next-btn" type="button">Continue</button>
+      </div>
+      <div class="save-later" id="save-later">
+        <button type="button" id="save-later-btn" aria-label="Save and finish later">↗ Save & finish later</button>
+      </div>
+      <div class="generating" id="generating" aria-live="polite">
+        <div class="generating-card">
+          <div class="gen-line" data-i="0"><span class="glyph">○</span><span>Reading your answers</span></div>
+          <div class="gen-line" data-i="1"><span class="glyph">○</span><span>Mapping your sitemap</span></div>
+          <div class="gen-line" data-i="2"><span class="glyph">○</span><span>Matching tone and visuals</span></div>
+          <div class="gen-line" data-i="3"><span class="glyph">○</span><span>Building your brief</span></div>
+        </div>
+      </div>
+      <div class="error" id="error-box" role="alert"></div>
+    </section>
+
+    <section class="result" id="result-card">
+      <div class="result-header">
+        <h2>✨ Your brief</h2>
+        <div class="result-actions">
+          <button class="ghost-btn" id="edit-all-btn" type="button">Edit all</button>
+          <button class="ghost-btn" id="copy-text-btn" type="button">Copy as text</button>
+        </div>
+      </div>
+      <p class="result-copy" id="result-copy">Review below. Click any field to edit. When it looks right, lock it in.</p>
+      <div id="brief-output"></div>
+    </section>
+
+    <section class="builds-section" id="builds-section">
+      <div class="builds-header">
+        <h2>Recent builds</h2>
+        <p>Real sites we shipped. Click to explore.</p>
+      </div>
+      <div class="builds-grid">
+        {TOP_BUILDS.map(site => (
+          <a href={site.url} target="_blank" rel="noopener" class="build-card">
+            <div class="build-shot">
+              <img
+                src={site.shot}
+                alt={`Screenshot of ${site.name}`}
+                decoding="async"
+              />
             </div>
-            <span class="portfolio-tag">{site.tag}</span>
+            <div class="build-info">
+              <div class="build-top">
+                <div class="build-name">{site.name}</div>
+                <span class="build-tag">{site.tag}</span>
+              </div>
+              <div class="build-url">{site.url.replace('https://','')}</div>
+            </div>
           </a>
         ))}
       </div>
-      <div class="sidebar-hint">
-        These are the kinds of sites we build — local businesses, nonprofits, service companies.
+      <div class="builds-foot">
+        <a href="https://berrybloom.agency/work">See all 20 builds →</a>
       </div>
-    </aside>
+    </section>
+  </main>
 
-    <!-- CHAT PANEL -->
-    <div class="chat-panel">
-      <div class="chat-header">
-        <div class="sam-avatar" style="font-size:0.65rem;">Sam</div>
-        <div class="chat-header-text">
-          <h3>Sam · BerryBloom Intake</h3>
-          <p>Gathers your project details, no sales calls</p>
-        </div>
-        <div id="test-badge" style="display:none; margin-left:auto; background:rgba(255,180,0,0.15); border:1px solid rgba(255,180,0,0.4); color:#ffb400; font-size:0.68rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:3px 9px; border-radius:4px;">Test Mode</div>
-        <div class="status-dot" style="margin-left: auto;" id="status-dot"></div>
-      </div>
-
-      <div class="messages" id="messages">
-        <!-- Messages injected by JS -->
-      </div>
-
-      <div class="input-area">
-        <div class="input-row">
-          <textarea
-            id="input"
-            class="input-box"
-            placeholder="Tell me about your business…"
-            rows="1"
-          ></textarea>
-          <button class="send-btn" id="send-btn" disabled>
-            <svg viewBox="0 0 24 24">
-              <line x1="22" y1="2" x2="11" y2="13"></line>
-              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script define:vars={{ WEBHOOK_URL, STRIPE_LINK }}>
     const IS_TEST = new URLSearchParams(window.location.search).get('test') === 'true';
+    const RESUME_ID = new URLSearchParams(window.location.search).get('resume');
 
-    if (IS_TEST) {
-      document.getElementById('test-badge').style.display = 'block';
-      document.getElementById('status-dot').style.display = 'none';
+    const PAGE_OPTIONS = [
+      { key: 'Home', emoji: '🏠' },
+      { key: 'About', emoji: '👋' },
+      { key: 'Services', emoji: '⚙️' },
+      { key: 'Pricing', emoji: '💰' },
+      { key: 'Contact', emoji: '📞' },
+      { key: 'Gallery', emoji: '🖼️' },
+      { key: 'Reviews', emoji: '⭐' },
+      { key: 'FAQ', emoji: '❓' },
+      { key: 'Blog', emoji: '📰' },
+      { key: 'Locations', emoji: '📍' },
+    ];
+
+    const ASSET_OPTIONS = [
+      'Logo + brand colors',
+      'Domain',
+      'Hosting / current site to migrate',
+      'Photography',
+      'Written copy',
+      'Google Business profile',
+    ];
+
+    const steps = [
+      {
+        key: 'business',
+        emoji: '🏢',
+        kicker: '01 / 06  ·  Tell us who',
+        title: "Who's the site for?",
+        help: 'Business name, where you operate, what you sell or do. Add your name + email so we can reply.',
+        placeholder: 'Bluegrass Family Dental — Bardstown, KY.\nGeneral + cosmetic dentistry, family-friendly.\nSarah Thompson · sarah@bluegrassdental.com',
+        prompts: [
+          { text: 'Local service', emoji: '🏪' },
+          { text: 'Nonprofit', emoji: '🤝' },
+          { text: 'Restaurant', emoji: '🍽️' },
+          { text: 'Ecommerce', emoji: '🛒' },
+          { text: 'SaaS', emoji: '💻' },
+          { text: 'Other', emoji: '✨' },
+        ],
+      },
+      {
+        key: 'goal',
+        emoji: '🎯',
+        kicker: '02 / 06  ·  Outcome over aesthetics',
+        title: 'What should this site actually do?',
+        help: "Pick the result that matters most. Be specific — 'more bookings' beats 'look good'.",
+        placeholder: 'Get more booking requests from local families. Right now we lose people to bigger practices because our current site looks 2012.',
+        prompts: [
+          { text: 'Book appointments', emoji: '📅' },
+          { text: 'Get quoted leads', emoji: '📨' },
+          { text: 'Drive online sales', emoji: '🛍️' },
+          { text: 'Build trust', emoji: '🤝' },
+          { text: 'Rank locally', emoji: '🔍' },
+          { text: 'Take donations', emoji: '💝' },
+        ],
+      },
+      {
+        key: 'audience',
+        emoji: '👥',
+        kicker: '03 / 06  ·  Who you\'re talking to',
+        title: "Who needs to trust this site in 5 seconds?",
+        help: "Describe the visitor that says 'okay, these are the right people'. What worries them, what wins them over.",
+        placeholder: 'Parents 30–55 within 25 miles. Want a clean, warm, non-corporate dentist. Worried about cost and getting treated like a number.',
+        prompts: [
+          { text: 'Local families', emoji: '👨‍👩‍👧' },
+          { text: 'Homeowners', emoji: '🏠' },
+          { text: 'Small biz owners', emoji: '💼' },
+          { text: 'Tourists', emoji: '✈️' },
+          { text: 'Donors', emoji: '💝' },
+          { text: 'B2B buyers', emoji: '🏢' },
+        ],
+      },
+      {
+        key: 'pages',
+        emoji: '📄',
+        kicker: '04 / 06  ·  Sitemap',
+        title: 'Pick your pages. Up to 5 included.',
+        help: 'Tap the ones you want. Add notes below for must-have sections.',
+        placeholder: 'Home: hero with booking CTA, reviews, services map. Services: one section per service with FAQ accordion.',
+        prompts: [],
+        custom: 'pages',
+      },
+      {
+        key: 'style',
+        emoji: '🎨',
+        kicker: '05 / 06  ·  Vibe',
+        title: 'How should it feel?',
+        help: "Three adjectives, two competitor sites you like, one thing you can't stand.",
+        placeholder: 'Clean, warm, confident. Like apple.com simplicity with the warmth of magnolianetwork.com. No stock-photo corporate blue. No carousels.',
+        prompts: [
+          { text: 'Clean & premium', emoji: '✨' },
+          { text: 'Warm & local', emoji: '🔥' },
+          { text: 'Bold & loud', emoji: '📣' },
+          { text: 'Editorial', emoji: '📰' },
+          { text: 'Minimal', emoji: '⚪' },
+          { text: 'Playful', emoji: '🎈' },
+        ],
+      },
+      {
+        key: 'assets',
+        emoji: '📦',
+        kicker: '06 / 06  ·  What you\'ve got',
+        title: "What's already in hand?",
+        help: "Tap what you have. Anything missing, we sort it. No extra cost — it's in the $1,500.",
+        placeholder: 'Domain bluegrassdental.com is at GoDaddy. Photos coming next week. Need help writing services copy.',
+        prompts: [],
+        custom: 'assets',
+      },
+    ];
+
+    const state = {
+      current: 0,
+      answers: Object.fromEntries(steps.map(s => [s.key, ''])),
+      selectedPills: Object.fromEntries(steps.map(s => [s.key, []])),
+      pages: [],
+      pagesNotes: '',
+      assets: Object.fromEntries(ASSET_OPTIONS.map(o => [o, false])),
+      assetsNotes: '',
+      submitted: false,
+      brief: null,
+    };
+
+    const $ = id => document.getElementById(id);
+    const testBadge = $('test-badge');
+    const progressBar = $('progress-bar');
+    const progressMeta = $('progress-meta');
+    const navStep = $('nav-step');
+    const navStepN = $('nav-step-n');
+    const stepContent = $('step-content');
+    const answer = $('answer');
+    const answerLabel = $('answer-label');
+    const charCounter = $('char-counter');
+    const promptWrap = $('quick-prompts');
+    const selectedChips = $('selected-chips');
+    const pagesUI = $('pages-ui');
+    const pageGrid = $('page-grid');
+    const pageCounter = $('page-counter');
+    const pageWarn = $('page-warn');
+    const assetsUI = $('assets-ui');
+    const toggleList = $('toggle-list');
+    const toggleEmpty = $('toggle-empty');
+    const backBtn = $('back-btn');
+    const nextBtn = $('next-btn');
+    const generating = $('generating');
+    const errorBox = $('error-box');
+    const builderCard = $('builder-card');
+    const resultCard = $('result-card');
+    const briefOutput = $('brief-output');
+    const resultCopy = $('result-copy');
+    const saveLater = $('save-later');
+    const saveLaterBtn = $('save-later-btn');
+    const toastEl = $('toast');
+    const wyg = $('whatyouget');
+    const wygToggle = $('whatyouget-toggle');
+
+    if (IS_TEST) testBadge.style.display = 'inline-flex';
+
+    /* ---------- helpers ---------- */
+    function escapeHtml(v) {
+      return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
 
-    const messagesEl = document.getElementById('messages');
-    const inputEl = document.getElementById('input');
-    const sendBtn = document.getElementById('send-btn');
-
-    let history = [];
-    let waiting = false;
-
-    // Auto-resize textarea
-    inputEl.addEventListener('input', () => {
-      inputEl.style.height = 'auto';
-      inputEl.style.height = Math.min(inputEl.scrollHeight, 120) + 'px';
-      sendBtn.disabled = inputEl.value.trim() === '' || waiting;
-    });
-
-    // Send on Enter (not Shift+Enter)
-    inputEl.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        if (!sendBtn.disabled) sendMessage();
-      }
-    });
-
-    sendBtn.addEventListener('click', sendMessage);
-
-    function scrollBottom() {
-      messagesEl.scrollTop = messagesEl.scrollHeight;
+    function showToast(msg, ms = 2000) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), ms);
     }
 
-    function addMessage(role, content, brief) {
-      const isUser = role === 'user';
-      const wrapper = document.createElement('div');
-      wrapper.className = 'msg ' + (isUser ? 'user' : 'sam');
-
-      const avatar = document.createElement('div');
-      avatar.className = 'msg-avatar';
-      avatar.textContent = isUser ? 'You' : 'Sam';
-      if (!isUser) avatar.style.fontSize = '0.55rem';
-
-      const bubble = document.createElement('div');
-      bubble.className = 'msg-bubble';
-
-      // Strip BRIEF_START...BRIEF_END from displayed message
-      const displayContent = content
-        .replace(/BRIEF_START[\s\S]*?BRIEF_END/g, '')
-        .trim();
-
-      bubble.innerHTML = displayContent.replace(/\n/g, '<br>');
-      wrapper.appendChild(avatar);
-      wrapper.appendChild(bubble);
-      messagesEl.appendChild(wrapper);
-
-      // If brief exists, render brief card + pay button
-      if (brief) {
-        const briefEl = buildBriefCard(brief);
-        messagesEl.appendChild(briefEl);
-      }
-
-      scrollBottom();
+    function autoGrow() {
+      answer.style.height = 'auto';
+      answer.style.height = Math.min(answer.scrollHeight, 360) + 'px';
     }
 
-    function buildBriefCard(brief) {
-      const wrap = document.createElement('div');
-      wrap.style.maxWidth = '640px';
+    function updateCharCounter() {
+      const len = answer.value.length;
+      charCounter.textContent = `${len} / 600`;
+      charCounter.classList.toggle('warn', len > 600);
+    }
 
-      const card = document.createElement('div');
-      card.className = 'brief-card';
-      card.innerHTML = '<h4>Project Brief</h4>';
+    /* ---------- progress ---------- */
+    function renderProgress() {
+      const segs = steps.map((_, i) => {
+        const cls = i < state.current ? 'done' : i === state.current ? 'active' : '';
+        const ariaCurrent = i === state.current ? ' aria-current="step"' : '';
+        return `<div class="progress-seg ${cls}"${ariaCurrent}></div>`;
+      }).join('');
+      progressBar.innerHTML = segs;
+      progressBar.setAttribute('aria-valuenow', String(state.current + 1));
+      const remaining = (steps.length - state.current) * 15;
+      progressMeta.innerHTML = `Step <strong>${state.current + 1}</strong> of ${steps.length} · ~${remaining}s left`;
+      navStep.classList.toggle('show', state.current > 0);
+      navStepN.textContent = String(state.current + 1);
+    }
 
-      const labels = {
-        name: 'Name',
-        business: 'Business',
-        goal: 'Goal',
-        audience: 'Audience',
-        pages: 'Pages',
-        style: 'Style',
-        assets: 'Assets',
-        domain: 'Domain',
-        contact: 'Contact',
-      };
-
-      Object.entries(labels).forEach(([key, label]) => {
-        if (brief[key]) {
-          const row = document.createElement('div');
-          row.className = 'brief-row';
-          row.innerHTML = `<span class="brief-key">${label}</span><span class="brief-val">${brief[key]}</span>`;
-          card.appendChild(row);
-        }
+    /* ---------- pages UI ---------- */
+    function renderPagesUI() {
+      pageGrid.innerHTML = PAGE_OPTIONS.map(p => {
+        const sel = state.pages.includes(p.key) ? 'selected' : '';
+        return `<button type="button" class="page-chip ${sel}" data-page="${p.key}" aria-pressed="${!!sel}"><span>${p.emoji}</span> ${p.key}</button>`;
+      }).join('');
+      pageGrid.querySelectorAll('.page-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.page;
+          const idx = state.pages.indexOf(k);
+          if (idx >= 0) state.pages.splice(idx, 1); else state.pages.push(k);
+          renderPagesUI();
+        });
       });
-
-      wrap.appendChild(card);
-
-      // Pay block
-      const payBlock = document.createElement('div');
-      payBlock.className = 'pay-block';
-      if (IS_TEST) {
-        payBlock.innerHTML = `
-          <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,180,0,0.12);border:1px solid rgba(255,180,0,0.35);color:#ffb400;font-weight:700;font-size:0.9rem;padding:13px 22px;border-radius:8px;cursor:default;">
-            🧪 Test Mode — payment disabled
-          </div>
-          <p class="pay-note">Brief captured · GHL skipped · Stripe not called</p>
-        `;
-      } else {
-        payBlock.innerHTML = `
-          <a href="${STRIPE_LINK}" class="btn-pay" target="_blank">
-            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            Looks right — pay $1,500 to start →
-          </a>
-          <p class="pay-note">Secure payment via Stripe · We reach out within 1 business day to kick off the build</p>
-        `;
-      }
-      wrap.appendChild(payBlock);
-
-      return wrap;
+      const n = state.pages.length;
+      pageCounter.innerHTML = `<strong>${n}</strong> of 5 selected`;
+      pageCounter.classList.toggle('warn', n > 5);
+      pageWarn.classList.toggle('show', n > 5);
     }
 
-    function addTyping() {
-      const el = document.createElement('div');
-      el.className = 'msg sam';
-      el.id = 'typing';
-      el.innerHTML = `
-        <div class="msg-avatar" style="font-size:0.55rem;">Sam</div>
-        <div class="msg-bubble" style="padding:0;">
-          <div class="typing-dots">
-            <span></span><span></span><span></span>
+    /* ---------- assets UI ---------- */
+    function renderAssetsUI() {
+      toggleList.innerHTML = ASSET_OPTIONS.map(opt => {
+        const on = state.assets[opt] ? 'on' : '';
+        return `<button type="button" class="toggle-row ${on}" data-asset="${escapeHtml(opt)}" role="switch" aria-checked="${!!state.assets[opt]}"><span>${opt}</span><span class="switch" aria-hidden="true"></span></button>`;
+      }).join('');
+      toggleList.querySelectorAll('.toggle-row').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.asset;
+          state.assets[k] = !state.assets[k];
+          renderAssetsUI();
+        });
+      });
+      const anyOn = Object.values(state.assets).some(Boolean);
+      toggleEmpty.classList.toggle('show', !anyOn);
+    }
+
+    /* ---------- selected chips (steps 1,2,3,5) ---------- */
+    function renderSelectedChips() {
+      const step = steps[state.current];
+      if (step.custom) { selectedChips.classList.remove('show'); selectedChips.innerHTML = ''; return; }
+      const sel = state.selectedPills[step.key] || [];
+      if (sel.length === 0) { selectedChips.classList.remove('show'); selectedChips.innerHTML = ''; return; }
+      selectedChips.classList.add('show');
+      selectedChips.innerHTML = sel.map(t => `<span class="selected-chip">✓ ${escapeHtml(t)}</span>`).join('');
+    }
+
+    /* ---------- step render ---------- */
+    function renderStep() {
+      const step = steps[state.current];
+      stepContent.innerHTML = `
+        <div class="step-emoji">${step.emoji}</div>
+        <p class="step-kicker">${escapeHtml(step.kicker)}</p>
+        <h2 class="step-title">${escapeHtml(step.title)}</h2>
+        <p class="step-help">${escapeHtml(step.help)}</p>
+      `;
+
+      // Reset visibility
+      pagesUI.style.display = 'none';
+      assetsUI.style.display = 'none';
+      answerLabel.style.display = 'none';
+      promptWrap.style.display = 'flex';
+
+      if (step.custom === 'pages') {
+        pagesUI.style.display = 'block';
+        promptWrap.style.display = 'none';
+        answerLabel.textContent = 'Anything that needs to be on a specific page?';
+        answerLabel.style.display = 'block';
+        renderPagesUI();
+        answer.value = state.pagesNotes || '';
+      } else if (step.custom === 'assets') {
+        assetsUI.style.display = 'block';
+        promptWrap.style.display = 'none';
+        answerLabel.textContent = 'Anything else we should know?';
+        answerLabel.style.display = 'block';
+        renderAssetsUI();
+        answer.value = state.assetsNotes || '';
+      } else {
+        answer.value = state.answers[step.key] || '';
+      }
+
+      answer.placeholder = step.placeholder;
+      autoGrow();
+      updateCharCounter();
+
+      backBtn.disabled = state.current === 0 || state.submitted;
+      nextBtn.textContent = state.current === steps.length - 1 ? 'Generate brief →' : 'Continue';
+
+      // Quick prompts (chip-toggle behaviour for non-custom steps)
+      if (step.prompts && step.prompts.length) {
+        const sel = state.selectedPills[step.key] || [];
+        promptWrap.innerHTML = step.prompts.map(p => {
+          const isSel = sel.includes(p.text) ? 'selected' : '';
+          return `<button class="prompt-pill ${isSel}" type="button" data-text="${escapeHtml(p.text)}" aria-pressed="${!!isSel}"><span>${p.emoji}</span>${escapeHtml(p.text)}</button>`;
+        }).join('');
+        promptWrap.querySelectorAll('.prompt-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const text = btn.dataset.text;
+            const list = state.selectedPills[step.key];
+            const idx = list.indexOf(text);
+            if (idx >= 0) list.splice(idx, 1); else list.push(text);
+            renderStep();
+          });
+        });
+      } else {
+        promptWrap.innerHTML = '';
+      }
+
+      renderSelectedChips();
+
+      saveLater.classList.toggle('show', state.current >= 1 && !state.submitted);
+
+      errorBox.classList.remove('active');
+      renderProgress();
+      requestAnimationFrame(() => answer.focus());
+    }
+
+    function saveAnswer() {
+      const step = steps[state.current];
+      if (step.custom === 'pages') {
+        state.pagesNotes = answer.value.trim();
+      } else if (step.custom === 'assets') {
+        state.assetsNotes = answer.value.trim();
+      } else {
+        state.answers[step.key] = answer.value.trim();
+      }
+    }
+
+    /* ---------- final answer serialization ---------- */
+    function getFinalAnswer(stepKey) {
+      const step = steps.find(s => s.key === stepKey);
+      if (step.custom === 'pages') {
+        const notes = state.pagesNotes;
+        const list = state.pages.join(', ');
+        if (!list) return '';
+        return list + (notes ? ' — ' + notes : '');
+      }
+      if (step.custom === 'assets') {
+        const have = ASSET_OPTIONS.filter(o => state.assets[o]);
+        const missing = ASSET_OPTIONS.filter(o => !state.assets[o]);
+        const notes = state.assetsNotes;
+        const parts = [];
+        parts.push(`Have: ${have.length ? have.join(', ') : 'none'}`);
+        parts.push(`Missing: ${missing.length ? missing.join(', ') : 'none'}`);
+        if (notes) parts.push(`Notes: ${notes}`);
+        return parts.join('. ') + '.';
+      }
+      const base = state.answers[stepKey] || '';
+      const sel = state.selectedPills[stepKey] || [];
+      if (!base && sel.length === 0) return '';
+      if (sel.length === 0) return base;
+      const tags = `[${sel.join(', ')}]`;
+      return base ? `${base} ${tags}` : tags;
+    }
+
+    function buildMessages() {
+      return steps.map(s => ({
+        role: 'user',
+        content: `${s.emoji} ${s.kicker}: ${getFinalAnswer(s.key)}`,
+      }));
+    }
+
+    function buildFallbackBrief() {
+      return {
+        business: getFinalAnswer('business'),
+        goal: getFinalAnswer('goal'),
+        audience: getFinalAnswer('audience'),
+        pages: getFinalAnswer('pages'),
+        style: getFinalAnswer('style'),
+        assets: getFinalAnswer('assets'),
+      };
+    }
+
+    /* ---------- validation ---------- */
+    function validateCurrent() {
+      const step = steps[state.current];
+      if (step.custom === 'pages') {
+        if (state.pages.length > 5) {
+          return "5 pages are included. Pick your top 5, we'll quote extras separately.";
+        }
+        if (state.pages.length === 0) {
+          return "Pick at least one page so we know where to start.";
+        }
+        return null;
+      }
+      if (step.custom === 'assets') {
+        return null; // optional
+      }
+      const finalAns = getFinalAnswer(step.key);
+      if (!finalAns) return "Don't leave us guessing — even one sentence helps.";
+      return null;
+    }
+
+    /* ---------- generating animation ---------- */
+    function animateGenerating() {
+      const lines = generating.querySelectorAll('.gen-line');
+      lines.forEach(l => { l.classList.remove('active', 'done'); l.querySelector('.glyph').textContent = '○'; });
+      return new Promise(resolve => {
+        let i = 0;
+        const stepDur = 700;
+        function next() {
+          if (i > 0) {
+            const prev = lines[i - 1];
+            prev.classList.remove('active');
+            prev.classList.add('done');
+            prev.querySelector('.glyph').textContent = '✓';
+          }
+          if (i >= lines.length) { resolve(); return; }
+          const cur = lines[i];
+          cur.classList.add('active');
+          cur.querySelector('.glyph').textContent = '●';
+          i++;
+          setTimeout(next, stepDur);
+        }
+        next();
+      });
+    }
+
+    /* ---------- brief render + edit ---------- */
+    const BRIEF_LABELS = {
+      name: { label: 'Name', icon: '👤' },
+      business: { label: 'Business', icon: '🏢' },
+      contact: { label: 'Contact', icon: '✉️' },
+      goal: { label: 'Goal', icon: '🎯' },
+      audience: { label: 'Audience', icon: '👥' },
+      pages: { label: 'Pages', icon: '📄' },
+      style: { label: 'Style', icon: '🎨' },
+      assets: { label: 'Assets', icon: '📦' },
+      domain: { label: 'Domain', icon: '🌐' },
+    };
+
+    function renderBrief(brief) {
+      state.brief = { ...brief };
+      const order = ['name', 'business', 'contact', 'goal', 'audience', 'pages', 'style', 'assets', 'domain'];
+      const rows = order.filter(k => state.brief[k]).map(k => {
+        const meta = BRIEF_LABELS[k];
+        return `
+          <div class="brief-row" data-k="${k}">
+            <div class="brief-key"><span class="brief-key-icon">${meta.icon}</span>${meta.label}</div>
+            <div class="brief-val" data-val="${k}">${escapeHtml(state.brief[k])}</div>
+            <button class="brief-edit" type="button" aria-label="Edit ${meta.label}" data-edit="${k}">✎</button>
           </div>
+        `;
+      }).join('');
+
+      const timelineRow = `
+        <div class="brief-row">
+          <div class="brief-key"><span class="brief-key-icon">⏱️</span>Timeline</div>
+          <div class="brief-val">
+            <ul class="timeline-list">
+              <li><b>Day 1</b>kickoff call/email</li>
+              <li><b>Day 3</b>design v1</li>
+              <li><b>Day 5</b>revisions</li>
+              <li><b>Day 7</b>launch</li>
+            </ul>
+          </div>
+          <span></span>
         </div>
       `;
-      messagesEl.appendChild(el);
-      scrollBottom();
-    }
 
-    function removeTyping() {
-      document.getElementById('typing')?.remove();
-    }
+      const trustStrip = `
+        <div class="trust-strip">
+          <div>★★★★★ <span>20+ live builds</span></div>
+          <div>"Live in 6 days. Bookings up 40%." — Mark, KY</div>
+          <div>🔒 24h refund</div>
+        </div>
+      `;
 
-    async function sendMessage() {
-      const text = inputEl.value.trim();
-      if (!text || waiting) return;
+      const payBlock = `
+        <div class="pay-block">
+          ${IS_TEST
+            ? '<span class="btn-pay" style="background:var(--amber);box-shadow:none;color:#1a1a1a;">Test mode — payment disabled</span>'
+            : `<a href="${STRIPE_LINK}" class="btn-pay" target="_blank" rel="noopener">Pay $1,500 — start in 24h →</a>`}
+          <p class="pay-note">🔒 Stripe Checkout · 100% refund within 24h if we can't build it · invoice on email</p>
+          <a class="pay-secondary" href="mailto:hello@berrybloom.agency?subject=10-min%20review">Not sure? Book a free 10-min review</a>
+        </div>
+      `;
 
-      waiting = true;
-      sendBtn.disabled = true;
-      inputEl.value = '';
-      inputEl.style.height = 'auto';
+      const nextBlock = `
+        <div class="next-block">
+          <p class="next-block-title">What happens next</p>
+          <ol>
+            <li>Stripe receipt + brief recap to your inbox (instant)</li>
+            <li>Sarah pings you within 24h with kickoff link</li>
+            <li>First design preview in 3 business days</li>
+          </ol>
+        </div>
+      `;
 
-      history.push({ role: 'user', content: text });
-      addMessage('user', text);
-      addTyping();
+      briefOutput.innerHTML = `
+        <div class="brief-card">${rows}${timelineRow}</div>
+        ${trustStrip}
+        ${payBlock}
+        ${nextBlock}
+      `;
 
-      try {
-        const res = await fetch(WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: history, ...(IS_TEST && { test: true }) }),
-        });
-
-        removeTyping();
-
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-
-        const data = await res.json();
-        const reply = data.message || 'Sorry, something went wrong. Please try again.';
-        const brief = data.brief || null;
-
-        history.push({ role: 'assistant', content: reply });
-        addMessage('sam', reply, brief);
-
-        // If phase is complete, disable input
-        if (data.phase === 'complete') {
-          inputEl.disabled = true;
-          inputEl.placeholder = 'Project brief complete — click the button above to pay and start.';
-          sendBtn.disabled = true;
-        }
-      } catch (err) {
-        removeTyping();
-        addMessage('sam', "Hmm, I'm having trouble connecting right now. Try refreshing the page — sorry about that.");
-        console.error(err);
-      }
-
-      waiting = false;
-      if (!inputEl.disabled) {
-        sendBtn.disabled = inputEl.value.trim() === '';
-      }
-    }
-
-    // Kick off with Sam's opening message
-    async function init() {
-      addTyping();
-      try {
-        const res = await fetch(WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: [], ...(IS_TEST && { test: true }) }),
-        });
-        removeTyping();
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        const reply = data.message || "Hi! I'm Sam from BerryBloom. Tell me about your business and what you need a website to do.";
-        history.push({ role: 'assistant', content: reply });
-        addMessage('sam', reply);
-      } catch {
-        removeTyping();
-        const fallback = "Hi! I'm Sam from BerryBloom. Tell me a bit about your business and what you need a website to accomplish — let's get your project rolling.";
-        history.push({ role: 'assistant', content: fallback });
-        addMessage('sam', fallback);
-      }
-    }
-
-    init();
-
-    // Mobile sidebar toggle — starts collapsed, tap to expand
-    const sidebar = document.getElementById('sidebar');
-    const sidebarToggle = document.getElementById('sidebar-toggle');
-    const toggleIcon = document.getElementById('toggle-icon');
-    const toggleLabel = document.getElementById('toggle-label');
-    if (sidebarToggle) {
-      // Initial state: collapsed (chevron points up = tap to expand)
-      toggleIcon.setAttribute('points', '6 9 12 15 18 9');
-      toggleLabel.textContent = 'Browse examples';
-      sidebarToggle.addEventListener('click', () => {
-        const expanded = sidebar.classList.toggle('sidebar-expanded');
-        toggleIcon.setAttribute('points', expanded ? '18 15 12 9 6 15' : '6 9 12 15 18 9');
-        toggleLabel.textContent = expanded ? 'Hide' : 'Browse examples';
-        if (expanded) sidebar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Wire up edit pencils
+      briefOutput.querySelectorAll('.brief-edit').forEach(btn => {
+        btn.addEventListener('click', () => beginEdit(btn.dataset.edit));
       });
     }
+
+    function beginEdit(key) {
+      const valEl = briefOutput.querySelector(`[data-val="${key}"]`);
+      if (!valEl) return;
+      valEl.setAttribute('contenteditable', 'true');
+      valEl.focus();
+      // Place caret at end
+      const range = document.createRange();
+      range.selectNodeContents(valEl);
+      range.collapse(false);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+
+      function commit() {
+        valEl.removeAttribute('contenteditable');
+        state.brief[key] = valEl.textContent.trim();
+        valEl.removeEventListener('blur', commit);
+        valEl.removeEventListener('keydown', onKey);
+      }
+      function onKey(e) {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); valEl.blur(); }
+        if (e.key === 'Escape') { valEl.blur(); }
+      }
+      valEl.addEventListener('blur', commit);
+      valEl.addEventListener('keydown', onKey);
+    }
+
+    function editAll() {
+      const keys = Array.from(briefOutput.querySelectorAll('.brief-val[data-val]')).map(el => el.dataset.val);
+      if (!keys.length) return;
+      keys.forEach(k => {
+        const el = briefOutput.querySelector(`[data-val="${k}"]`);
+        if (el) el.setAttribute('contenteditable', 'true');
+      });
+      const first = briefOutput.querySelector('.brief-val[contenteditable="true"]');
+      if (first) first.focus();
+    }
+
+    function copyBriefAsText() {
+      if (!state.brief) return;
+      const order = ['name', 'business', 'contact', 'goal', 'audience', 'pages', 'style', 'assets', 'domain'];
+      const lines = order.filter(k => state.brief[k]).map(k => `${BRIEF_LABELS[k].label}: ${state.brief[k]}`);
+      lines.push('');
+      lines.push('Timeline:');
+      lines.push('  Day 1: kickoff call/email');
+      lines.push('  Day 3: design v1');
+      lines.push('  Day 5: revisions');
+      lines.push('  Day 7: launch');
+      const text = lines.join('\n');
+      navigator.clipboard.writeText(text).then(
+        () => showToast('Copied ✓'),
+        () => showToast('Copy failed — try selecting manually')
+      );
+    }
+
+    /* ---------- submit ---------- */
+    async function submitBrief() {
+      state.submitted = true;
+      nextBtn.disabled = true; backBtn.disabled = true;
+      saveLater.classList.remove('show');
+      errorBox.classList.remove('active');
+      generating.classList.add('active');
+
+      const animPromise = animateGenerating();
+
+      if (IS_TEST) {
+        await animPromise;
+        generating.classList.remove('active');
+        builderCard.style.display = 'none';
+        resultCard.classList.add('active');
+        renderBrief(buildFallbackBrief());
+        return;
+      }
+
+      try {
+        const fetchPromise = fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: buildMessages() }),
+        }).then(async res => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        });
+
+        const [data] = await Promise.all([fetchPromise, animPromise]);
+        const brief = (data && data.brief) || buildFallbackBrief();
+        generating.classList.remove('active');
+        builderCard.style.display = 'none';
+        resultCard.classList.add('active');
+        if (data && data.message) {
+          const cleaned = data.message.replace(/BRIEF_START[\s\S]*?BRIEF_END/g, '').trim();
+          if (cleaned) resultCopy.textContent = cleaned;
+        }
+        renderBrief(brief);
+      } catch (err) {
+        await animPromise.catch(() => {});
+        state.submitted = false;
+        nextBtn.disabled = false; backBtn.disabled = state.current === 0;
+        generating.classList.remove('active');
+        errorBox.textContent = "We couldn't reach our brief engine. Your answers are saved — hit retry.";
+        errorBox.classList.add('active');
+        saveLater.classList.toggle('show', state.current >= 1);
+        console.error(err);
+      }
+    }
+
+    /* ---------- save & finish later ---------- */
+    function saveAndFinishLater() {
+      saveAnswer();
+      const id = Math.random().toString(36).slice(2, 10);
+      const snapshot = {
+        current: state.current,
+        answers: state.answers,
+        selectedPills: state.selectedPills,
+        pages: state.pages,
+        pagesNotes: state.pagesNotes,
+        assets: state.assets,
+        assetsNotes: state.assetsNotes,
+      };
+      try {
+        localStorage.setItem('bb_brief_' + id, JSON.stringify(snapshot));
+      } catch (e) {
+        showToast('Storage unavailable — copy URL manually');
+        return;
+      }
+      const url = new URL(window.location.href);
+      url.searchParams.set('resume', id);
+      history.replaceState(null, '', url.toString());
+      navigator.clipboard.writeText(window.location.href).then(
+        () => showToast('Link copied — bookmark this page to come back'),
+        () => showToast('Saved. Bookmark this URL to resume.')
+      );
+    }
+
+    function tryRestore() {
+      if (!RESUME_ID) return;
+      try {
+        const raw = localStorage.getItem('bb_brief_' + RESUME_ID);
+        if (!raw) return;
+        const snap = JSON.parse(raw);
+        if (typeof snap.current === 'number') state.current = snap.current;
+        Object.assign(state.answers, snap.answers || {});
+        Object.assign(state.selectedPills, snap.selectedPills || {});
+        if (Array.isArray(snap.pages)) state.pages = snap.pages;
+        if (typeof snap.pagesNotes === 'string') state.pagesNotes = snap.pagesNotes;
+        if (snap.assets && typeof snap.assets === 'object') Object.assign(state.assets, snap.assets);
+        if (typeof snap.assetsNotes === 'string') state.assetsNotes = snap.assetsNotes;
+        showToast('Welcome back — picking up where you left off');
+      } catch (e) {
+        console.warn('restore failed', e);
+      }
+    }
+
+    /* ---------- events ---------- */
+    answer.addEventListener('input', () => {
+      const step = steps[state.current];
+      if (step.custom === 'pages') state.pagesNotes = answer.value;
+      else if (step.custom === 'assets') state.assetsNotes = answer.value;
+      else state.answers[step.key] = answer.value;
+      autoGrow();
+      updateCharCounter();
+    });
+    answer.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); nextBtn.click(); }
+    });
+
+    backBtn.addEventListener('click', () => {
+      saveAnswer();
+      if (state.current > 0) state.current -= 1;
+      renderStep();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      saveAnswer();
+      const err = validateCurrent();
+      if (err) {
+        errorBox.textContent = err;
+        errorBox.classList.add('active');
+        answer.focus();
+        return;
+      }
+      if (state.current < steps.length - 1) {
+        state.current += 1;
+        renderStep();
+        return;
+      }
+      submitBrief();
+    });
+
+    saveLaterBtn.addEventListener('click', saveAndFinishLater);
+
+    wygToggle.addEventListener('click', () => {
+      const isOpen = wyg.classList.toggle('open');
+      wygToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    $('edit-all-btn').addEventListener('click', editAll);
+    $('copy-text-btn').addEventListener('click', copyBriefAsText);
+
+    /* ---------- init ---------- */
+    tryRestore();
+    renderStep();
   </script>
 </Base>
